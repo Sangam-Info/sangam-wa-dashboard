@@ -4,52 +4,66 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sangam WhatsApp Desk</title>
-<meta name="claude:search" content="Sangam WhatsApp Desk — a premium light/dark SaaS dashboard for a WhatsApp messaging product for Chartered Accountants and small businesses. Users manage customers, send bill reminders and invoices, run broadcasts and marketing campaigns, set up auto-reminders and auto-follow-up automations, review received documents, and read conversation threads, with a Sangam admin console. Looks like a modern fintech app such as Mercury." />
+<meta name="claude:search" content="Sangam WhatsApp Desk — a premium light/dark SaaS dashboard for a WhatsApp messaging product for Chartered Accountants and small businesses, with three selectable accent palettes and smooth transitions. Users manage customers, send bill reminders and invoices, run broadcasts and marketing campaigns, set up auto-reminders and auto-follow-up automations, review documents, and read conversation threads, plus a Sangam admin console. Looks like a modern fintech app such as Linear or Mercury." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{var _t=localStorage.getItem('wadesk-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',_t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<script>try{var r=document.documentElement;r.setAttribute('data-theme',localStorage.getItem('wadesk-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'));r.setAttribute('data-accent',localStorage.getItem('wadesk-accent')||'indigo');}catch(e){var d=document.documentElement;d.setAttribute('data-theme','light');d.setAttribute('data-accent','indigo');}</script>
 <style>
   :root{
-    --cyan:#2FD3E6; --blue:#2B9BF5; --deep:#1E5AD6;
-    --grad:linear-gradient(135deg,#2FD3E6 0%,#2B9BF5 55%,#1E5AD6 100%);
-    --bg:#f6f8fc; --card:#ffffff; --elev:#ffffff; --field:#fcfdff;
-    --line:#e9eef5; --line2:#f1f5f9; --hover:#f7faff;
-    --ink:#0e1726; --ink2:#334155; --muted:#6b7a90; --faint:#95a2b3;
-    --soft:#eef5ff; --accent-ink:#1E5AD6;
-    --ok:#15935a; --okbg:#e7f6ee; --warn:#b26a00; --warnbg:#fdf0da; --info:#1f6fd6; --infobg:#e7f0fd;
-    --bubin:#ffffff; --bubout:#dcf6e4; --convbg:#f5f8fc;
-    --shadow:0 1px 2px rgba(16,27,45,.04),0 1px 3px rgba(16,27,45,.06);
-    --shadow-lg:0 10px 30px rgba(16,27,45,.12); --r:14px;
+    --accent:#6366f1; --accent-strong:#4f46e5;
+    --blue:var(--accent); --deep:var(--accent-strong);
+    --grad:linear-gradient(135deg,var(--accent),var(--accent-strong));
+    --soft:color-mix(in srgb,var(--accent) 12%,transparent);
+    --ring:color-mix(in srgb,var(--accent) 22%,transparent);
+    --accent-ink:color-mix(in srgb,var(--accent) 80%,#0a1020 20%);
+    --bg:#f7f8fb; --card:#ffffff; --elev:#ffffff; --field:#fbfcfe;
+    --line:#e8ebf1; --line2:#f1f3f8; --hover:#f5f6fb;
+    --ink:#121622; --ink2:#3a4254; --muted:#6c7685; --faint:#9aa3b2;
+    --ok:#15935a; --okbg:#e7f6ee; --warn:#b26a00; --warnbg:#fbf0dd; --info:#2563eb; --infobg:#eaf0fe;
+    --bubin:#ffffff; --bubout:#d8f3df; --convbg:#f4f6fa;
+    --shadow:0 1px 2px rgba(18,22,34,.05),0 1px 3px rgba(18,22,34,.05);
+    --shadow-lg:0 16px 38px rgba(18,22,34,.16); --r:14px;
   }
+  html[data-accent="indigo"]{--accent:#6366f1;--accent-strong:#4f46e5}
+  html[data-accent="emerald"]{--accent:#0ea371;--accent-strong:#047a57}
+  html[data-accent="royal"]{--accent:#2563eb;--accent-strong:#1d4ed8}
   html[data-theme="dark"]{
-    --bg:#0a111e; --card:#121b2b; --elev:#0e1726; --field:#0e1726;
-    --line:#223049; --line2:#1a2435; --hover:#17223a;
-    --ink:#e9eef6; --ink2:#c4d0e0; --muted:#8696ad; --faint:#5f6f86;
-    --soft:rgba(43,155,245,.16); --accent-ink:#8ec2ff;
-    --ok:#43d492; --okbg:rgba(37,190,120,.16); --warn:#e0a93a; --warnbg:rgba(214,158,46,.18); --info:#5aa7f5; --infobg:rgba(43,155,245,.16);
-    --bubin:#1b2638; --bubout:#17402c; --convbg:#0b1320;
-    --shadow:0 1px 2px rgba(0,0,0,.35); --shadow-lg:0 14px 40px rgba(0,0,0,.55);
+    --soft:color-mix(in srgb,var(--accent) 24%,transparent);
+    --accent-ink:color-mix(in srgb,var(--accent) 42%,#ffffff 58%);
+    --bg:#0b0f1a; --card:#141926; --elev:#0f1420; --field:#10151f;
+    --line:#242c3b; --line2:#1b2230; --hover:#171d2b;
+    --ink:#eaedf4; --ink2:#c3cad8; --muted:#8a93a5; --faint:#5e6878;
+    --ok:#43d492; --okbg:rgba(37,190,120,.16); --warn:#e0a93a; --warnbg:rgba(214,158,46,.18); --info:#5a8cf5; --infobg:rgba(60,110,230,.18);
+    --bubin:#1a2130; --bubout:#163a29; --convbg:#0b0f1a;
+    --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 18px 46px rgba(0,0,0,.6);
   }
   *{box-sizing:border-box} html,body{margin:0}
-  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.45;transition:background .2s,color .2s}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.45;transition:background-color .35s ease,color .25s ease}
   .hidden{display:none!important} button{font-family:inherit}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  @keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-  .btn{border:1px solid transparent;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-  .btn.primary{background:var(--grad);color:#fff;box-shadow:0 2px 8px rgba(43,155,245,.30)}
-  .btn.primary:hover{filter:brightness(1.05)}
+  .btn{border:1px solid transparent;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:transform .12s ease,filter .18s ease,box-shadow .22s ease,background-color .2s ease,border-color .2s ease,color .2s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--grad);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .btn.primary:hover{transform:translateY(-1px);box-shadow:0 9px 22px color-mix(in srgb,var(--accent) 42%,transparent)}
   .btn.light{background:var(--card);border-color:var(--line);color:var(--ink2)}
-  .btn.light:hover{background:var(--hover);border-color:var(--blue)}
+  .btn.light:hover{background:var(--hover);border-color:var(--accent);color:var(--accent-ink)}
   .btn.sm{padding:6px 11px;font-size:12.5px}
   .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px}
   .pill.ok{background:var(--okbg);color:var(--ok)} .pill.warn{background:var(--warnbg);color:var(--warn)} .pill.info{background:var(--infobg);color:var(--info)} .pill.gray{background:var(--line2);color:var(--muted)}
   .dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
   .ava{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;color:#fff;flex:none}
-  .sw{width:40px;height:23px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;border:0;flex:none;transition:background .15s}
+  .sw{width:40px;height:23px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;border:0;flex:none;transition:background-color .2s ease}
   .sw.on{background:var(--grad)}
-  .sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .22s cubic-bezier(.4,0,.2,1);box-shadow:0 1px 2px rgba(0,0,0,.25)}
   .sw.on::after{left:19px}
-  .bar{height:7px;border-radius:999px;background:var(--line2);overflow:hidden}.bar>i{display:block;height:100%;background:var(--grad)}
+  .bar{height:7px;border-radius:999px;background:var(--line2);overflow:hidden}.bar>i{display:block;height:100%;background:var(--grad);transition:width .5s ease}
+  .swatch{width:22px;height:22px;border-radius:7px;border:0;cursor:pointer;transition:transform .14s ease,box-shadow .18s ease;padding:0}
+  .swatch:hover{transform:scale(1.12)}
+  .swatch.on{box-shadow:0 0 0 2px var(--elev),0 0 0 4px var(--accent)}
+  .pal{display:flex;gap:7px;align-items:center}
 </style>
 </head>
 <body>
@@ -58,31 +72,33 @@
 <div id="login">
 <style>
   #login{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
-  #login .brandside{background:var(--grad);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  #login .brandside{background:var(--grad);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:background .4s ease}
   #login .brandside::after{content:"";position:absolute;right:-120px;bottom:-120px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.08)}
   #login .brandside::before{content:"";position:absolute;right:60px;top:-80px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
-  #login .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;position:relative;z-index:1}
-  #login .hero{position:relative;z-index:1}
+  #login .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;position:relative;z-index:1;color:#fff}
+  #login .hero{position:relative;z-index:1} #login .hero>*{animation:fadeUp .6s ease both}
   #login .hero h1{font-size:34px;line-height:1.15;margin:0 0 16px;font-weight:700;letter-spacing:-.5px}
   #login .hero p{font-size:15px;opacity:.92;margin:0;max-width:400px;line-height:1.55}
-  #login .feats{display:flex;flex-direction:column;gap:14px;margin-top:30px;position:relative;z-index:1}
+  #login .feats{display:flex;flex-direction:column;gap:14px;margin-top:30px}
   #login .feat{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500}
   #login .feat .fi{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}
+  #login .feat .fi svg{width:18px;height:18px;color:#fff}
   #login .foot{position:relative;z-index:1;font-size:12.5px;opacity:.8}
   #login .formside{display:flex;align-items:center;justify-content:center;padding:40px;background:var(--bg);position:relative}
-  #login .tt{position:absolute;top:22px;right:24px}
-  #login .fcard{width:100%;max-width:360px}
+  #login .tt{position:absolute;top:22px;right:24px;display:flex;gap:8px;align-items:center}
+  #login .fcard{width:100%;max-width:360px;animation:fadeUp .55s ease both}
   #login .fcard h2{font-size:22px;margin:0 0 6px;font-weight:700;letter-spacing:-.3px;color:var(--ink)}
   #login .fcard .sub{color:var(--muted);font-size:13.5px;margin:0 0 26px}
   #login label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:0 0 6px}
-  #login .inp{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;font-size:14px;margin-bottom:15px;background:var(--field);font-family:inherit;color:var(--ink)}
-  #login .inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,155,245,.14);background:var(--card)}
+  #login .inp{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;font-size:14px;margin-bottom:15px;background:var(--field);font-family:inherit;color:var(--ink);transition:border-color .18s ease,box-shadow .18s ease,background-color .2s ease}
+  #login .inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring);background:var(--card)}
   #login .big{width:100%;justify-content:center;padding:12px}
   #login .alt{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
-  #login .link{color:var(--blue);font-weight:600;cursor:pointer;background:none;border:0}
+  #login .link{color:var(--accent);font-weight:600;cursor:pointer;background:none;border:0}
   #login .demorow{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
   #login .msg{font-size:12.5px;min-height:16px;margin-top:8px}
-  .tbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  .tbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s ease,color .2s ease,transform .12s ease}
+  .tbtn:hover{color:var(--accent);border-color:var(--accent)}
   @media(max-width:860px){#login{grid-template-columns:1fr} #login .brandside{display:none}}
 </style>
   <div class="brandside">
@@ -91,15 +107,20 @@
       <h1>WhatsApp, run like a business.</h1>
       <p>Send bill reminders and invoices, broadcast to every client, automate follow-ups, and keep every conversation in one clean workspace.</p>
       <div class="feats">
-        <div class="feat"><span class="fi">📣</span> Broadcasts &amp; marketing campaigns</div>
-        <div class="feat"><span class="fi">🤖</span> Automated reminders &amp; follow-ups</div>
-        <div class="feat"><span class="fi">💬</span> Every client chat in one inbox</div>
+        <div class="feat"><span class="fi"><i data-ic="megaphone"></i></span> Broadcasts &amp; marketing campaigns</div>
+        <div class="feat"><span class="fi"><i data-ic="bolt"></i></span> Automated reminders &amp; follow-ups</div>
+        <div class="feat"><span class="fi"><i data-ic="chat"></i></span> Every client chat in one inbox</div>
       </div>
     </div>
     <div class="foot">© 2026 Sangam InfoAnalytics · Secure, private workspace per client</div>
   </div>
   <div class="formside">
-    <button class="tbtn tt" data-themeicon onclick="toggleTheme()"></button>
+    <div class="tt">
+      <button class="swatch" data-acc="indigo" style="background:#6366f1" onclick="setAccent('indigo')" title="Indigo"></button>
+      <button class="swatch" data-acc="emerald" style="background:#0ea371" onclick="setAccent('emerald')" title="Emerald"></button>
+      <button class="swatch" data-acc="royal" style="background:#2563eb" onclick="setAccent('royal')" title="Royal blue"></button>
+      <button class="tbtn" data-themeicon onclick="toggleTheme()"></button>
+    </div>
     <div class="fcard">
       <h2>Welcome back</h2>
       <p class="sub">Sign in to your WhatsApp Desk.</p>
@@ -119,95 +140,101 @@
 <div id="app" class="hidden">
 <style>
   .shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-  .side{background:var(--elev);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+  .side{background:var(--elev);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;transition:background-color .35s ease,border-color .35s ease}
   .side .top{padding:18px 18px 12px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--ink)}
+  #logomark2{color:var(--accent);transition:color .3s ease;display:inline-flex}
   .side nav{padding:8px 12px;display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
   .side .grp{font-size:10.5px;font-weight:700;letter-spacing:.7px;color:var(--faint);text-transform:uppercase;margin:14px 10px 6px}
-  .nav{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:var(--ink2);font-weight:500;font-size:13.5px;cursor:pointer;border:0;background:none;width:100%;text-align:left}
-  .nav svg{width:19px;height:19px;flex:none;color:var(--faint)}
-  .nav:hover{background:var(--hover)}
+  .nav{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:var(--ink2);font-weight:500;font-size:13.5px;cursor:pointer;border:0;background:none;width:100%;text-align:left;transition:background-color .18s ease,color .16s ease,padding-left .16s ease}
+  .nav svg{width:19px;height:19px;flex:none;color:var(--faint);transition:color .18s ease}
+  .nav:hover{background:var(--hover);padding-left:14px}
   .nav.active{background:var(--soft);color:var(--accent-ink);font-weight:600}
-  .nav.active svg{color:var(--blue)}
+  .nav.active svg{color:var(--accent)}
   .nav .badge{margin-left:auto;background:var(--grad);color:#fff;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px}
   .side .user{border-top:1px solid var(--line);padding:12px;display:flex;align-items:center;gap:10px}
   .side .user .nm{font-size:13px;font-weight:600;line-height:1.2;color:var(--ink)} .side .user .rl{font-size:11.5px;color:var(--muted)}
   .main{display:flex;flex-direction:column;min-width:0}
-  .topbar{height:64px;background:var(--elev);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 24px;position:sticky;top:0;z-index:20}
+  .topbar{height:64px;background:var(--elev);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px;padding:0 24px;position:sticky;top:0;z-index:20;transition:background-color .35s ease,border-color .35s ease}
   .topbar h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.3px;color:var(--ink)}
   .topbar .spacer{flex:1}
-  .search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--muted);font-size:13px;width:250px}
+  .search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--muted);font-size:13px;width:240px;transition:border-color .2s ease,background-color .3s ease}
+  .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
   .search input{border:0;background:none;outline:none;font-family:inherit;font-size:13px;width:100%;color:var(--ink)}
-  .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);position:relative}
-  .iconbtn .ndot{position:absolute;top:9px;right:10px;width:7px;height:7px;background:#e5484d;border-radius:50%;border:1.5px solid var(--card)}
+  .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);position:relative;transition:border-color .2s ease,color .2s ease,background-color .3s ease}
+  .iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .iconbtn .ndot{position:absolute;top:9px;right:10px;width:7px;height:7px;background:#ef5350;border-radius:50%;border:1.5px solid var(--card)}
   .iconbtn svg{width:19px;height:19px} .search svg{width:16px;height:16px;flex:none;color:var(--muted)}
-  .nav i,.search i,.iconbtn i,.kpi .lab .ic{display:inline-flex;align-items:center;justify-content:center}
+  .nav i,.search i,.iconbtn i,.kpi .lab .ic,.feat .fi i,.auto .ai i{display:inline-flex;align-items:center;justify-content:center}
   .kpi .lab .ic svg{width:15px;height:15px}
   .content{padding:24px 28px 48px;max-width:1240px;width:100%}
   .demobar{background:var(--warnbg);border:1px solid transparent;color:var(--warn);border-radius:12px;padding:10px 14px;font-size:12.5px;display:flex;align-items:center;gap:10px;margin-bottom:20px}
-  .section{display:none} .section.on{display:block}
+  .section{display:none} .section.on{display:block;animation:fadeUp .3s ease}
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,background-color .3s ease,border-color .3s ease;animation:fadeUp .45s ease both}
+  .kpis .kpi:nth-child(2){animation-delay:.06s}.kpis .kpi:nth-child(3){animation-delay:.12s}.kpis .kpi:nth-child(4){animation-delay:.18s}
+  .kpi:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
   .kpi .lab{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;gap:7px}
-  .kpi .lab .ic{width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--blue)}
+  .kpi .lab .ic{width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--accent)}
   .kpi .num{font-size:27px;font-weight:700;margin:12px 0 3px;letter-spacing:-.5px;color:var(--ink)}
   .kpi .delta{font-size:12px;color:var(--muted)} .kpi .delta b{color:var(--ok)}
   .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px;transition:background-color .3s ease,border-color .3s ease}
   .panel .hd{padding:15px 18px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between}
-  .panel .hd h3{margin:0;font-size:14px;font-weight:700;color:var(--ink)} .panel .hd a{font-size:12.5px;color:var(--blue);font-weight:600;cursor:pointer}
+  .panel .hd h3{margin:0;font-size:14px;font-weight:700;color:var(--ink)} .panel .hd a{font-size:12.5px;color:var(--accent);font-weight:600;cursor:pointer;transition:opacity .15s ease}.panel .hd a:hover{opacity:.7}
   table{width:100%;border-collapse:collapse}
   th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--faint);padding:10px 12px}
   td{padding:11px 12px;border-top:1px solid var(--line2);font-size:13.5px;vertical-align:middle;color:var(--ink)}
-  tbody tr{cursor:pointer} tbody tr:hover{background:var(--hover)}
+  tbody tr{cursor:pointer;transition:background-color .15s ease} tbody tr:hover{background:var(--hover)}
   .cust{display:flex;align-items:center;gap:11px} .cust .nm{font-weight:600} .cust .ph{font-size:12px;color:var(--muted)}
   .row-inp{display:flex;gap:9px;padding:12px}
-  .row-inp input,.row-inp textarea{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-family:inherit;background:var(--field);color:var(--ink)}
-  .row-inp input:focus,.row-inp textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,155,245,.12)}
+  .row-inp input,.row-inp textarea{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-family:inherit;background:var(--field);color:var(--ink);transition:border-color .18s ease,box-shadow .18s ease}
+  .row-inp input:focus,.row-inp textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
   .acts{display:flex;gap:7px;justify-content:flex-end}
-  .mini{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
-  .mini:hover{border-color:var(--blue);color:var(--accent-ink)} .mini.g{background:var(--grad);color:#fff;border-color:transparent}
+  .mini{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;gap:5px;align-items:center;transition:border-color .15s ease,color .15s ease,transform .12s ease,background-color .2s ease}
+  .mini:hover{border-color:var(--accent);color:var(--accent-ink)} .mini:active{transform:translateY(1px)} .mini.g{background:var(--grad);color:#fff;border-color:transparent}
   .feed{padding:4px 2px}
-  .fe{display:flex;gap:12px;padding:11px 14px;border-radius:10px}.fe:hover{background:var(--hover)}
+  .fe{display:flex;gap:12px;padding:11px 14px;border-radius:10px;transition:background-color .15s ease}.fe:hover{background:var(--hover)}
   .fe .ic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
   .fe .ic.b{background:var(--infobg);color:var(--info)} .fe .ic.g{background:var(--okbg);color:var(--ok)} .fe .ic.a{background:var(--warnbg);color:var(--warn)}
   .fe .tx{font-size:13px;color:var(--ink)} .fe .tx b{font-weight:600} .fe .tm{font-size:11.5px;color:var(--faint);margin-top:2px}
-  /* messages */
-  .msgs{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 200px);min-height:440px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  .msgs{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 200px);min-height:440px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:background-color .3s ease,border-color .3s ease}
   .threads{border-right:1px solid var(--line);overflow:auto}
-  .th{display:flex;gap:11px;padding:13px 15px;border-bottom:1px solid var(--line2);cursor:pointer}
+  .th{display:flex;gap:11px;padding:13px 15px;border-bottom:1px solid var(--line2);cursor:pointer;transition:background-color .15s ease}
   .th:hover{background:var(--hover)} .th.sel{background:var(--soft)}
   .th .nm{font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;color:var(--ink)}
   .th .nm span{font-size:11px;color:var(--faint);font-weight:500}
   .th .pv{font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
-  .conv{display:flex;flex-direction:column;background:var(--convbg)}
+  .conv{display:flex;flex-direction:column;background:var(--convbg);transition:background-color .3s ease}
   .conv .ch{padding:13px 18px;border-bottom:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:11px}
   .conv .body{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:10px}
-  .bub{max-width:66%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.4;box-shadow:0 1px 1px rgba(16,27,45,.06);color:var(--ink)}
+  .bub{max-width:66%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.4;box-shadow:0 1px 1px rgba(16,27,45,.06);color:var(--ink);animation:popIn .25s ease both}
   .bub.in{background:var(--bubin);border-top-left-radius:4px;align-self:flex-start}
   .bub.out{background:var(--bubout);border-top-right-radius:4px;align-self:flex-end}
   .bub .tm{font-size:10px;color:var(--faint);margin-top:3px;text-align:right}
   .conv .cmp{padding:12px 16px;background:var(--card);border-top:1px solid var(--line);display:flex;gap:9px}
-  .conv .cmp input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-size:13.5px;font-family:inherit;outline:none;background:var(--field);color:var(--ink)}
-  /* cards grid (campaigns/automations) */
+  .conv .cmp input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-size:13.5px;font-family:inherit;outline:none;background:var(--field);color:var(--ink);transition:border-color .18s ease}
+  .conv .cmp input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+  .ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;transition:transform .2s ease,box-shadow .2s ease,background-color .3s ease,border-color .3s ease;animation:fadeUp .4s ease both}
+  .cards .ccard:nth-child(2){animation-delay:.06s}.cards .ccard:nth-child(3){animation-delay:.12s}.cards .ccard:nth-child(4){animation-delay:.18s}
+  .ccard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
   .ccard .ch{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
   .ccard .nm{font-weight:700;font-size:14.5px;color:var(--ink)} .ccard .mt{font-size:12.5px;color:var(--muted);margin-top:2px}
   .ccard .stats{display:flex;gap:18px;margin:14px 0 10px}
   .ccard .stat .v{font-size:17px;font-weight:700;color:var(--ink)} .ccard .stat .l{font-size:11px;color:var(--muted)}
-  .auto{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:15px 18px;margin-bottom:12px}
-  .auto .ai{width:42px;height:42px;border-radius:11px;background:var(--soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+  .auto{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:15px 18px;margin-bottom:12px;transition:transform .16s ease,box-shadow .16s ease,background-color .3s ease,border-color .3s ease;animation:fadeUp .4s ease both}
+  .auto:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .auto .ai{width:42px;height:42px;border-radius:11px;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+  .auto .ai svg{width:20px;height:20px}
   .auto .nm{font-weight:700;font-size:14px;color:var(--ink)}
-  .auto .rule{font-size:12.5px;color:var(--muted);margin-top:3px}
-  .auto .rule b{color:var(--ink2);font-weight:600}
+  .auto .rule{font-size:12.5px;color:var(--muted);margin-top:3px} .auto .rule b{color:var(--ink2);font-weight:600}
   .auto .run{font-size:11.5px;color:var(--faint);margin-top:4px}
   .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 4px}
-  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer}
-  .chip.on{background:var(--soft);border-color:var(--blue);color:var(--accent-ink)}
-  /* drawer */
-  .scrim{position:fixed;inset:0;background:rgba(8,14,26,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  .chip.on{background:var(--soft);border-color:var(--accent);color:var(--accent-ink)}
+  .scrim{position:fixed;inset:0;background:rgba(8,12,22,.5);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:40}
   .scrim.on{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;right:0;height:100vh;width:380px;max-width:92vw;background:var(--card);box-shadow:var(--shadow-lg);transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1);z-index:50;display:flex;flex-direction:column}
+  .drawer{position:fixed;top:0;right:0;height:100vh;width:380px;max-width:92vw;background:var(--card);box-shadow:var(--shadow-lg);transform:translateX(100%);transition:transform .26s cubic-bezier(.33,1,.68,1);z-index:50;display:flex;flex-direction:column}
   .drawer.on{transform:none}
   .drawer .dh{padding:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}
   .drawer .db{padding:20px;overflow:auto;flex:1}
@@ -248,6 +275,11 @@
         <h1 id="pageTitle">Overview</h1>
         <div class="spacer"></div>
         <div class="search"><i data-ic="search"></i><input placeholder="Search customers, invoices…" /></div>
+        <div class="pal">
+          <button class="swatch" data-acc="indigo" style="background:#6366f1" onclick="setAccent('indigo')" title="Indigo"></button>
+          <button class="swatch" data-acc="emerald" style="background:#0ea371" onclick="setAccent('emerald')" title="Emerald"></button>
+          <button class="swatch" data-acc="royal" style="background:#2563eb" onclick="setAccent('royal')" title="Royal blue"></button>
+        </div>
         <button class="iconbtn" data-themeicon onclick="toggleTheme()"></button>
         <button class="iconbtn"><i data-ic="bell"></i><span class="ndot"></span></button>
         <button class="btn primary sm" onclick="openDrawer('new')">＋ New</button>
@@ -259,118 +291,70 @@
           <div style="margin-left:auto"><button class="mini" onclick="demo('toggle')" id="toggleRole">View Sangam admin →</button></div>
         </div>
 
-        <!-- OVERVIEW -->
         <section class="section on" id="s-overview">
           <div class="kpis" id="kpiRow"></div>
           <div class="grid2">
-            <div class="panel" style="margin:0">
-              <div class="hd"><h3>Reminders due this week</h3><a onclick="go('reminders')">View all</a></div>
-              <table><tbody id="dueTbl"></tbody></table>
-            </div>
-            <div class="panel" style="margin:0">
-              <div class="hd"><h3>Recent activity</h3></div>
-              <div class="feed" id="feed"></div>
-            </div>
+            <div class="panel" style="margin:0"><div class="hd"><h3>Reminders due this week</h3><a onclick="go('reminders')">View all</a></div><table><tbody id="dueTbl"></tbody></table></div>
+            <div class="panel" style="margin:0"><div class="hd"><h3>Recent activity</h3></div><div class="feed" id="feed"></div></div>
           </div>
         </section>
 
-        <!-- CUSTOMERS -->
         <section class="section" id="s-customers">
-          <div class="panel" style="margin:0">
-            <div class="hd"><h3>Customers</h3></div>
-            <div class="row-inp">
-              <input id="cname" placeholder="Customer name" />
-              <input id="cphone" placeholder="WhatsApp number (9198…)" />
-              <button class="btn primary sm" onclick="addContact()">＋ Add customer</button>
-            </div>
+          <div class="panel" style="margin:0"><div class="hd"><h3>Customers</h3></div>
+            <div class="row-inp"><input id="cname" placeholder="Customer name" /><input id="cphone" placeholder="WhatsApp number (9198…)" /><button class="btn primary sm" onclick="addContact()">＋ Add customer</button></div>
             <table><thead><tr><th>Customer</th><th>Status</th><th>Last contact</th><th>Outstanding</th><th></th></tr></thead><tbody id="custTbl"></tbody></table>
           </div>
         </section>
 
-        <!-- MESSAGES -->
         <section class="section" id="s-messages">
           <div class="msgs">
             <div class="threads" id="threads"></div>
             <div class="conv">
-              <div class="ch"><span class="ava" style="background:#1f6fd6">PC</span><div><div style="font-weight:600;font-size:14px;color:var(--ink)">Patel &amp; Co</div><div style="font-size:11.5px;color:var(--muted)">+91 98765 00022 · online</div></div></div>
+              <div class="ch"><span class="ava" style="background:#2563eb">PC</span><div><div style="font-weight:600;font-size:14px;color:var(--ink)">Patel &amp; Co</div><div style="font-size:11.5px;color:var(--muted)">+91 98765 00022 · online</div></div></div>
               <div class="body" id="cvBody"></div>
               <div class="cmp"><input placeholder="Type a message…" /><button class="btn primary sm">Send</button></div>
             </div>
           </div>
         </section>
 
-        <!-- DOCUMENTS -->
         <section class="section" id="s-documents">
-          <div class="panel" style="margin:0">
-            <div class="hd"><h3>Documents received</h3><a>Export</a></div>
-            <table><thead><tr><th>From</th><th>Document</th><th>Type</th><th>Received</th><th></th></tr></thead><tbody id="docTbl"></tbody></table>
-          </div>
+          <div class="panel" style="margin:0"><div class="hd"><h3>Documents received</h3><a>Export</a></div><table><thead><tr><th>From</th><th>Document</th><th>Type</th><th>Received</th><th></th></tr></thead><tbody id="docTbl"></tbody></table></div>
         </section>
 
-        <!-- BROADCAST -->
         <section class="section" id="s-broadcast">
-          <div class="panel" style="margin:0 0 16px">
-            <div class="hd"><h3>New broadcast</h3><span class="pill info"><span class="dot"></span>Reaches many customers at once</span></div>
+          <div class="panel" style="margin:0 0 16px"><div class="hd"><h3>New broadcast</h3><span class="pill info"><span class="dot"></span>Reaches many customers at once</span></div>
             <div style="padding:14px 16px">
               <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px">AUDIENCE</div>
-              <div class="chips" style="padding:0 0 12px" id="audChips">
-                <button class="chip on">All customers · 142</button>
-                <button class="chip">Overdue · 18</button>
-                <button class="chip">Active · 86</button>
-                <button class="chip">Pick customers…</button>
-              </div>
-              <div class="row-inp" style="padding:0">
-                <textarea rows="3" placeholder="Write your message…  Hi {name}, a quick update from our office…"></textarea>
-              </div>
-              <div style="display:flex;gap:9px;margin-top:12px"><button class="btn primary sm" onclick="alert&&0">Send broadcast</button><button class="btn light sm">Schedule</button><span style="margin-left:auto;font-size:12px;color:var(--muted);align-self:center">Uses approved WhatsApp templates</span></div>
+              <div class="chips" style="padding:0 0 12px" id="audChips"><button class="chip on">All customers · 142</button><button class="chip">Overdue · 18</button><button class="chip">Active · 86</button><button class="chip">Pick customers…</button></div>
+              <div class="row-inp" style="padding:0"><textarea rows="3" placeholder="Write your message…  Hi {name}, a quick update from our office…"></textarea></div>
+              <div style="display:flex;gap:9px;margin-top:12px"><button class="btn primary sm">Send broadcast</button><button class="btn light sm">Schedule</button><span style="margin-left:auto;font-size:12px;color:var(--muted);align-self:center">Uses approved WhatsApp templates</span></div>
             </div>
           </div>
-          <div class="panel" style="margin:0">
-            <div class="hd"><h3>Recent broadcasts</h3></div>
-            <table><thead><tr><th>Broadcast</th><th>Audience</th><th>Sent</th><th>Delivered</th><th>Read</th><th>Date</th></tr></thead><tbody id="bcTbl"></tbody></table>
-          </div>
+          <div class="panel" style="margin:0"><div class="hd"><h3>Recent broadcasts</h3></div><table><thead><tr><th>Broadcast</th><th>Audience</th><th>Sent</th><th>Delivered</th><th>Read</th><th>Date</th></tr></thead><tbody id="bcTbl"></tbody></table></div>
         </section>
 
-        <!-- CAMPAIGNS -->
         <section class="section" id="s-campaigns">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-            <div style="font-size:13px;color:var(--muted)">Marketing campaigns across your customer base.</div>
-            <button class="btn primary sm" onclick="openDrawer('new')">＋ New campaign</button>
-          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div style="font-size:13px;color:var(--muted)">Marketing campaigns across your customer base.</div><button class="btn primary sm" onclick="openDrawer('new')">＋ New campaign</button></div>
           <div class="cards" id="campCards"></div>
         </section>
 
-        <!-- AUTOMATIONS -->
         <section class="section" id="s-automations">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-            <div style="font-size:13px;color:var(--muted)">Auto-reminders and auto-follow-ups that run on their own.</div>
-            <button class="btn primary sm">＋ New automation</button>
-          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div style="font-size:13px;color:var(--muted)">Auto-reminders and auto-follow-ups that run on their own.</div><button class="btn primary sm">＋ New automation</button></div>
           <div id="autoList"></div>
         </section>
 
-        <!-- REMINDERS -->
         <section class="section" id="s-reminders">
-          <div class="panel" style="margin:0"><div class="hd"><h3>Reminders</h3><a>＋ Schedule reminder</a></div>
-          <table><thead><tr><th>Customer</th><th>Message</th><th>Status</th><th>Sent / due</th></tr></thead><tbody id="remTbl"></tbody></table></div>
+          <div class="panel" style="margin:0"><div class="hd"><h3>Reminders</h3><a>＋ Schedule reminder</a></div><table><thead><tr><th>Customer</th><th>Message</th><th>Status</th><th>Sent / due</th></tr></thead><tbody id="remTbl"></tbody></table></div>
         </section>
 
-        <!-- INVOICES -->
         <section class="section" id="s-invoices">
-          <div class="panel" style="margin:0"><div class="hd"><h3>Invoices</h3><a>＋ New invoice</a></div>
-          <table><thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Status</th><th>Sent</th></tr></thead><tbody id="invTbl"></tbody></table></div>
+          <div class="panel" style="margin:0"><div class="hd"><h3>Invoices</h3><a>＋ New invoice</a></div><table><thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Status</th><th>Sent</th></tr></thead><tbody id="invTbl"></tbody></table></div>
         </section>
 
-        <!-- CLIENTS (ADMIN) -->
         <section class="section" id="s-clients">
           <div class="kpis" id="adminKpis"></div>
-          <div class="panel" style="margin:0">
-            <div class="hd"><h3>Enrolled client businesses</h3></div>
-            <div class="row-inp">
-              <input id="oname" placeholder="Business name" />
-              <input id="opid" placeholder="WhatsApp phone_number_id" />
-              <button class="btn primary sm" onclick="addOrg()">＋ Enroll client</button>
-            </div>
+          <div class="panel" style="margin:0"><div class="hd"><h3>Enrolled client businesses</h3></div>
+            <div class="row-inp"><input id="oname" placeholder="Business name" /><input id="opid" placeholder="WhatsApp phone_number_id" /><button class="btn primary sm" onclick="addOrg()">＋ Enroll client</button></div>
             <table><thead><tr><th>Business</th><th>WhatsApp</th><th>Plan</th><th>Status</th><th>Enrolled</th></tr></thead><tbody id="orgTbl"></tbody></table>
           </div>
         </section>
@@ -391,12 +375,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let DEMO=false, role='client';
 
-/* theme */
 window.toggleTheme=()=>{const cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('wadesk-theme',cur)}catch(e){}paintThemeIcons(cur);};
 function paintThemeIcons(t){document.querySelectorAll('[data-themeicon]').forEach(e=>e.innerHTML=(t==='dark'?window.I.sun:window.I.moon));}
+window.setAccent=(a)=>{document.documentElement.setAttribute('data-accent',a);try{localStorage.setItem('wadesk-accent',a)}catch(e){}markAccent(a);};
+function markAccent(a){a=a||document.documentElement.getAttribute('data-accent')||'indigo';document.querySelectorAll('[data-acc]').forEach(b=>b.classList.toggle('on',b.dataset.acc===a));}
 
-/* demo data */
-const AV=['#1f6fd6','#15935a','#b26a00','#7c3aed','#0e7490','#be123c'];
+const AV=['#2563eb','#15935a','#b26a00','#7c3aed','#0e7490','#be123c'];
 const av=(n,i)=>`<span class="ava" style="background:${AV[i%AV.length]}">${esc(n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span>`;
 const CUST=[{n:'Patel & Co',p:'+91 98765 00022',s:'ok',last:'2h ago',out:'₹0'},{n:'Ramesh Textiles',p:'+91 98765 00011',s:'warn',last:'Yesterday',out:'₹18,400'},{n:'Shah Traders',p:'+91 98765 00033',s:'info',last:'3 days ago',out:'₹7,250'},{n:'Nirman Build Mart',p:'+91 98765 00044',s:'ok',last:'1 week ago',out:'₹0'},{n:'Gokul Dairy',p:'+91 98765 00055',s:'warn',last:'2 weeks ago',out:'₹42,000'}];
 const DUE=[{n:'Ramesh Textiles',p:'+91 98765 00011',amt:'₹18,400',when:'Overdue 3d',s:'warn'},{n:'Gokul Dairy',p:'+91 98765 00055',amt:'₹42,000',when:'Due tomorrow',s:'info'},{n:'Shah Traders',p:'+91 98765 00033',amt:'₹7,250',when:'Due in 4d',s:'gray'}];
@@ -409,7 +393,7 @@ const THREADS=[{n:'Patel & Co',i:0,pv:'Payment done ✅ thank you',tm:'10:14'},{
 const CHAT=[{d:'out',t:'Hello 👋 Your invoice INV-204 for ₹12,500 is ready. Please find it attached.',m:'10:05'},{d:'in',t:'Received, thank you. Paying now.',m:'10:10'},{d:'out',t:'Great! I can see the payment. Receipt attached. 🙏',m:'10:13'},{d:'in',t:'Payment done ✅ thank you',m:'10:14'}];
 const BCAST=[{nm:'December GST filing reminder',aud:'All customers · 142',sent:142,del:139,read:120,when:'28 Dec'},{nm:'Year-end offer — book early',aud:'Active · 86',sent:86,del:85,read:71,when:'22 Dec'},{nm:'Diwali greetings',aud:'All · 138',sent:138,del:136,read:131,when:'01 Nov'}];
 const CAMP=[{nm:'New GST service launch',aud:'Prospects · 320',st:'Running',s:'info',sent:210,read:160,rep:38,pct:76,when:'Started 29 Dec'},{nm:'Referral drive Q4',aud:'Active clients · 90',st:'Scheduled',s:'gray',sent:0,read:0,rep:0,pct:0,when:'Starts 02 Jan'},{nm:'Tax season early-bird',aud:'All · 142',st:'Completed',s:'ok',sent:142,read:118,rep:27,pct:83,when:'Ended 15 Dec'},{nm:'Audit package upsell',aud:'Pro clients · 54',st:'Draft',s:'warn',sent:0,read:0,rep:0,pct:0,when:'Draft'}];
-const AUTOS=[{ic:'⏰',nm:'Payment due reminder',trig:'3 days before an invoice due date',act:'Send WhatsApp payment reminder',on:true,run:'214 sent this month'},{ic:'🔁',nm:'Overdue follow-up',trig:'2 days after due date, if still unpaid',act:'Send follow-up with payment link',on:true,run:'63 sent this month'},{ic:'📄',nm:'Document request follow-up',trig:'No document received within 3 days',act:'Nudge the customer for documents',on:true,run:'29 sent this month'},{ic:'🙏',nm:'Payment thank-you',trig:'a payment is received',act:'Send an automatic thank-you',on:true,run:'98 sent this month'},{ic:'💬',nm:'No-reply follow-up',trig:'Customer hasn’t replied in 24 hours',act:'Send a gentle follow-up message',on:false,run:'Paused'}];
+const AUTOS=[{ic:'clock',nm:'Payment due reminder',trig:'3 days before an invoice due date',act:'Send WhatsApp payment reminder',on:true,run:'214 sent this month'},{ic:'refresh',nm:'Overdue follow-up',trig:'2 days after due date, if still unpaid',act:'Send follow-up with payment link',on:true,run:'63 sent this month'},{ic:'doc',nm:'Document request follow-up',trig:'No document received within 3 days',act:'Nudge the customer for documents',on:true,run:'29 sent this month'},{ic:'heart',nm:'Payment thank-you',trig:'a payment is received',act:'Send an automatic thank-you',on:true,run:'98 sent this month'},{ic:'chat',nm:'No-reply follow-up',trig:'a customer hasn’t replied in 24 hours',act:'Send a gentle follow-up message',on:false,run:'Paused'}];
 const pill=(s,t)=>`<span class="pill ${s}"><span class="dot"></span>${t}</span>`;
 
 function kpis(){const d=[{ic:window.I.chat,lab:'Messages sent',num:'1,284',dl:'<b>+12%</b> vs last week'},{ic:window.I.bell,lab:'Reminders delivered',num:'342',dl:'98% delivery rate'},{ic:window.I.doc,lab:'Documents received',num:'57',dl:'9 awaiting review'},{ic:window.I.receipt,lab:'Collected this month',num:'₹3.9L',dl:'<b>+₹62k</b> vs Nov'}];$('kpiRow').innerHTML=d.map(k=>`<div class="kpi"><div class="lab"><span class="ic">${k.ic}</span>${k.lab}</div><div class="num">${k.num}</div><div class="delta">${k.dl}</div></div>`).join('');}
@@ -422,7 +406,7 @@ function fillClient(){
   $('invTbl').innerHTML=INV.map(v=>`<tr><td style="font-weight:700;color:var(--accent-ink)">${v.id}</td><td>${esc(v.n)}</td><td style="font-weight:600">${v.amt}</td><td>${pill(v.s,v.st)}</td><td style="color:var(--muted)">${v.when}</td></tr>`).join('');
   $('bcTbl').innerHTML=BCAST.map(b=>`<tr><td style="font-weight:600">${esc(b.nm)}</td><td style="color:var(--muted)">${esc(b.aud)}</td><td>${b.sent}</td><td>${b.del}</td><td style="font-weight:600">${b.read}</td><td style="color:var(--muted)">${b.when}</td></tr>`).join('');
   $('campCards').innerHTML=CAMP.map(c=>`<div class="ccard"><div class="ch"><div><div class="nm">${esc(c.nm)}</div><div class="mt">${esc(c.aud)} · ${esc(c.when)}</div></div>${pill(c.s,c.st)}</div><div class="stats"><div class="stat"><div class="v">${c.sent}</div><div class="l">Sent</div></div><div class="stat"><div class="v">${c.read}</div><div class="l">Read</div></div><div class="stat"><div class="v">${c.rep}</div><div class="l">Replied</div></div></div><div class="bar"><i style="width:${c.pct}%"></i></div><div style="font-size:11.5px;color:var(--muted);margin-top:6px">${c.pct}% read rate</div></div>`).join('');
-  $('autoList').innerHTML=AUTOS.map((a,i)=>`<div class="auto"><div class="ai">${a.ic}</div><div style="flex:1"><div class="nm">${esc(a.nm)}</div><div class="rule"><b>When</b> ${esc(a.trig)} → <b>then</b> ${esc(a.act)}</div><div class="run">${esc(a.run)}</div></div><button class="sw ${a.on?'on':''}" onclick="toggleAuto(${i})"></button></div>`).join('');
+  $('autoList').innerHTML=AUTOS.map((a,i)=>`<div class="auto"><div class="ai">${window.I[a.ic]||''}</div><div style="flex:1"><div class="nm">${esc(a.nm)}</div><div class="rule"><b>When</b> ${esc(a.trig)} → <b>then</b> ${esc(a.act)}</div><div class="run">${esc(a.run)}</div></div><button class="sw ${a.on?'on':''}" onclick="toggleAuto(${i})"></button></div>`).join('');
   $('threads').innerHTML=THREADS.map((t,k)=>`<div class="th ${k===0?'sel':''}">${av(t.n,t.i)}<div style="flex:1;min-width:0"><div class="nm">${esc(t.n)}<span>${t.tm}</span></div><div class="pv">${esc(t.pv)}</div></div></div>`).join('');
   $('cvBody').innerHTML=CHAT.map(c=>`<div class="bub ${c.d}">${esc(c.t)}<div class="tm">${c.m} ${c.d==='out'?'✓✓':''}</div></div>`).join('');
 }
@@ -434,13 +418,13 @@ function renderOrgs(){$('orgTbl').innerHTML=ORGS.map((o,i)=>`<tr><td><div class=
 const TITLES={overview:'Overview',customers:'Customers',messages:'Messages',documents:'Documents',broadcast:'Broadcast',campaigns:'Campaigns',automations:'Automations',reminders:'Reminders',invoices:'Invoices',clients:'Enrolled clients'};
 window.go=(sec)=>{document.querySelectorAll('.section').forEach(s=>s.classList.remove('on'));$('s-'+sec).classList.add('on');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.sec===sec));$('pageTitle').textContent=TITLES[sec]||'Overview';};
 $('nav').addEventListener('click',e=>{const b=e.target.closest('.nav');if(b)go(b.dataset.sec)});
-document.getElementById('audChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#audChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');});
+$('audChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#audChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');});
 
 window.addContact=()=>{const n=$('cname').value.trim(),p=$('cphone').value.trim();if(!n||!p)return;CUST.unshift({n,p,s:'info',last:'just now',out:'₹0'});$('cname').value='';$('cphone').value='';renderCust();};
 window.addOrg=()=>{const n=$('oname').value.trim(),p=$('opid').value.trim();if(!n)return;ORGS.unshift({n,w:p||'Pending connect',plan:'Trial',s:'info',st:'Onboarding',when:'today'});$('oname').value='';$('opid').value='';renderOrgs();};
 
 window.openCust=(i)=>{const c=CUST[i];$('drawerInner').innerHTML=`<div class="dh">${av(c.n,i)}<div><div style="font-weight:700;font-size:15px;color:var(--ink)">${esc(c.n)}</div><div style="font-size:12.5px;color:var(--muted)">${esc(c.p)}</div></div><button class="x" onclick="closeDrawer()">×</button></div><div class="db"><div class="kv"><span class="k">Status</span><span class="v">${c.s==='ok'?'Up to date':c.s==='warn'?'Payment due':'Awaiting document'}</span></div><div class="kv"><span class="k">Outstanding</span><span class="v">${c.out}</span></div><div class="kv"><span class="k">Last contact</span><span class="v">${esc(c.last)}</span></div><div class="kv"><span class="k">Invoices</span><span class="v">6 · ₹71,400</span></div><div class="kv"><span class="k">Documents</span><span class="v">4 received</span></div><p style="font-size:12px;color:var(--muted);margin:16px 0 8px;font-weight:600;text-transform:uppercase;letter-spacing:.4px">Recent</p><div class="fe"><div class="ic b">→</div><div><div class="tx"><b>Invoice sent</b></div><div class="tm">2 days ago</div></div></div><div class="fe"><div class="ic g">✓</div><div><div class="tx"><b>Reminder delivered</b></div><div class="tm">2 days ago</div></div></div></div><div class="df"><button class="btn primary sm" style="flex:1;justify-content:center" onclick="closeDrawer()">Send reminder</button><button class="btn light sm" style="flex:1;justify-content:center" onclick="closeDrawer()">New invoice</button></div>`;$('drawer').classList.add('on');$('scrim').classList.add('on');};
-window.openDrawer=()=>{$('drawerInner').innerHTML=`<div class="dh"><div style="font-weight:700;font-size:15px;color:var(--ink)">Quick create</div><button class="x" onclick="closeDrawer()">×</button></div><div class="db"><p style="font-size:13px;color:var(--muted);margin-top:0">What would you like to do?</p><button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('customers')">👤 Add a customer</button><button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('broadcast')">📣 Send a broadcast</button><button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('campaigns')">🎯 Start a campaign</button><button class="btn light" style="width:100%;justify-content:flex-start" onclick="closeDrawer();go('automations')">⚡ Add an automation</button></div>`;$('drawer').classList.add('on');$('scrim').classList.add('on');};
+window.openDrawer=()=>{$('drawerInner').innerHTML=`<div class="dh"><div style="font-weight:700;font-size:15px;color:var(--ink)">Quick create</div><button class="x" onclick="closeDrawer()">×</button></div><div class="db"><p style="font-size:13px;color:var(--muted);margin-top:0">What would you like to do?</p><button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('customers')">Add a customer</button><button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('broadcast')">Send a broadcast</button><button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('campaigns')">Start a campaign</button><button class="btn light" style="width:100%;justify-content:flex-start" onclick="closeDrawer();go('automations')">Add an automation</button></div>`;$('drawer').classList.add('on');$('scrim').classList.add('on');};
 window.closeDrawer=()=>{$('drawer').classList.remove('on');$('scrim').classList.remove('on');};
 
 function msg(t,k=''){const m=$('loginMsg');m.textContent=t;m.style.color=k==='err'?'#c0392b':'#15935a';}
@@ -449,9 +433,8 @@ window.signUp=async()=>{msg('');const{error}=await sb.auth.signUp({email:$('emai
 
 window.demo=(mode)=>{DEMO=true;if(mode==='toggle')role=(role==='client'?'admin':'client');else if(mode==='overview')role='client';$('login').classList.add('hidden');$('app').classList.remove('hidden');kpis();fillClient();fillAdmin();const adm=role==='admin';$('toggleRole').textContent=adm?'← Back to client view':'View Sangam admin →';if(adm){$('uname').textContent='Sangam InfoAnalytics';$('urole').textContent='Admin console';$('uava').textContent='SI';go('clients');}else{$('uname').textContent='Patel & Associates';$('urole').textContent='CA · Client workspace';$('uava').textContent='PA';go('overview');}};
 
-const MARK=`<svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="2" y="7" width="15" height="12" rx="6" stroke="url(#lg)" stroke-width="2.4"/><rect x="9" y="7" width="15" height="12" rx="6" stroke="url(#lg2)" stroke-width="2.4"/><defs><linearGradient id="lg" x1="2" y1="7" x2="17" y2="19"><stop stop-color="#2FD3E6"/><stop offset="1" stop-color="#2B9BF5"/></linearGradient><linearGradient id="lg2" x1="9" y1="7" x2="24" y2="19"><stop stop-color="#2B9BF5"/><stop offset="1" stop-color="#1E5AD6"/></linearGradient></defs></svg>`;
-const MARKW=MARK.replace(/url\(#lg2?\)/g,'#fff');
-function paintIcons(){document.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=(window.I&&window.I[e.dataset.ic])||'';});if($('logomark'))$('logomark').innerHTML=MARKW;if($('logomark2'))$('logomark2').innerHTML=MARK;paintThemeIcons(document.documentElement.getAttribute('data-theme')||'light');}
+const MARK=`<svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="2" y="7" width="15" height="12" rx="6" stroke="currentColor" stroke-width="2.4"/><rect x="9" y="7" width="15" height="12" rx="6" stroke="currentColor" stroke-width="2.4" opacity=".7"/></svg>`;
+function paintIcons(){document.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=(window.I&&window.I[e.dataset.ic])||'';});if($('logomark'))$('logomark').innerHTML=MARK;if($('logomark2'))$('logomark2').innerHTML=MARK;paintThemeIcons(document.documentElement.getAttribute('data-theme')||'light');markAccent();}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',paintIcons);else paintIcons();
 
 sb.auth.getSession().then(({data:{session}})=>{ if(session) window.demo('overview'); });
@@ -469,6 +452,9 @@ window.I={
   receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
   building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M8 11h2M8 15h2M14 7h2M14 11h2M14 15h2"/></svg>',
   search:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11a8 8 0 0 0-14-4.6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4.6L20 16"/><path d="M20 20v-4h-4"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-9.6A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 7 3.4C19 15.4 12 20 12 20z"/></svg>',
   sun:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>',
   moon:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 14.5A8 8 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/></svg>'
 };
