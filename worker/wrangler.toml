@@ -5,8 +5,23 @@ compatibility_date = "2026-09-01"
 # Non-secret settings
 [vars]
 VERIFY_TOKEN = "sangam_verify_123"
-# SUPABASE_URL is safe to keep here; the SERVICE key must be a secret (see below).
 SUPABASE_URL = "https://kfeohyrvyejgsvvgrkow.supabase.co"
+# Publishable/anon key — safe to keep here (only validates user login tokens; RLS still applies)
+SUPABASE_ANON_KEY = "sb_publishable__eXRZ-z0MkOCUT81eXRhdg_YAtkXQcD"
 
-# Secrets — do NOT put these here. Set them with:
-#   npx wrangler secret put SUPABASE_SERVICE_KEY
+# Serve the dashboard from this same Worker, so the app calls /api/* on its own origin (no CORS).
+# run_worker_first = the Worker handles /webhook and /api/* first; everything else falls through
+# to the static dashboard (single-page-application fallback serves index.html for app routes).
+[assets]
+directory = "../dashboard"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# Automations runner — fires daily at 03:30 UTC (09:00 IST) to send due reminders / follow-ups.
+[triggers]
+crons = ["30 3 * * *"]
+
+# Secrets — NEVER commit these. Set them once per deploy with:
+#   npx wrangler secret put SUPABASE_SERVICE_KEY     (Supabase service_role / secret key)
+#   npx wrangler secret put WHATSAPP_TOKEN           (WhatsApp token for Sangam's number; per-client tokens live in orgs.wa_token)

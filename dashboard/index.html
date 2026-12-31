@@ -57,6 +57,8 @@
   .sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .22s var(--ease);box-shadow:0 1px 2px rgba(0,0,0,.25)}
   .sw.on::after{left:19px}
   .bar{height:7px;border-radius:999px;background:var(--line2);overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-strong));transition:width .6s var(--ease)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,18px);background:var(--chrome);color:#fff;padding:11px 18px;border-radius:11px;font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;transition:opacity .25s var(--ease),transform .25s var(--ease);z-index:100;max-width:90vw}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -322,7 +324,7 @@
               <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px">AUDIENCE</div>
               <div class="chips" style="padding:0 0 12px" id="audChips"><button class="chip on">All customers · 142</button><button class="chip">Overdue · 18</button><button class="chip">Active · 86</button><button class="chip">Pick customers…</button></div>
               <div class="row-inp" style="padding:0"><textarea rows="3" placeholder="Write your message…  Hi {name}, a quick update from our office…"></textarea></div>
-              <div style="display:flex;gap:9px;margin-top:12px"><button class="btn primary sm">Send broadcast</button><button class="btn light sm">Schedule</button><span style="margin-left:auto;font-size:12px;color:var(--muted);align-self:center">Uses approved WhatsApp templates</span></div>
+              <div style="display:flex;gap:9px;margin-top:12px"><button class="btn primary sm" onclick="sendBroadcast()">Send broadcast</button><button class="btn light sm">Schedule</button><span style="margin-left:auto;font-size:12px;color:var(--muted);align-self:center">Uses approved WhatsApp templates</span></div>
             </div>
           </div>
           <div class="panel" style="margin:0"><div class="hd"><h3>Recent broadcasts</h3></div><table><thead><tr><th>Broadcast</th><th>Audience</th><th>Sent</th><th>Delivered</th><th>Read</th><th>Date</th></tr></thead><tbody id="bcTbl"></tbody></table></div>
@@ -394,9 +396,11 @@ function kpiCard(k){const init=(k.c.prefix||'')+'0'+(k.c.suffix||'');return `<di
 function countUp(el,c,dur=1000){const t0=performance.now();const fmt=v=>{let s=c.dec?v.toFixed(c.dec):(c.comma?Math.round(v).toLocaleString('en-IN'):String(Math.round(v)));return (c.prefix||'')+s+(c.suffix||'');};function step(now){let p=Math.min((now-t0)/dur,1);p=1-Math.pow(1-p,3);el.textContent=fmt(c.val*p);if(p<1)requestAnimationFrame(step);else el.textContent=fmt(c.val);}requestAnimationFrame(step);}
 function animateSection(sec){const root=$('s-'+sec);if(!root)return;root.querySelectorAll('.num[data-count]').forEach(el=>{try{countUp(el,JSON.parse(el.dataset.count))}catch(e){}});root.querySelectorAll('.bar>i[data-w]').forEach(b=>{b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.width=b.dataset.w+'%';}));});}
 
-function kpis(){const d=[{ic:window.I.chat,lab:'Messages sent',c:{val:1284,comma:true},sp:[4,6,5,8,7,10,12,14],dl:'<b>+12%</b> vs last week'},{ic:window.I.bell,lab:'Reminders delivered',c:{val:342,comma:true},sp:[8,7,9,8,11,10,12,13],dl:'98% delivery rate'},{ic:window.I.doc,lab:'Documents received',c:{val:57},sp:[2,3,3,5,4,6,5,7],dl:'9 awaiting review'},{ic:window.I.receipt,lab:'Collected this month',c:{val:3.9,prefix:'₹',suffix:'L',dec:1},sp:[5,6,6,8,7,9,10,12],dl:'<b>+₹62k</b> vs Nov'}];$('kpiRow').innerHTML=d.map(kpiCard).join('');}
+let kpiSpecClient=[{ic:window.I.chat,lab:'Messages sent',c:{val:1284,comma:true},sp:[4,6,5,8,7,10,12,14],dl:'<b>+12%</b> vs last week'},{ic:window.I.bell,lab:'Reminders delivered',c:{val:342,comma:true},sp:[8,7,9,8,11,10,12,13],dl:'98% delivery rate'},{ic:window.I.doc,lab:'Documents received',c:{val:57},sp:[2,3,3,5,4,6,5,7],dl:'9 awaiting review'},{ic:window.I.receipt,lab:'Collected this month',c:{val:3.9,prefix:'₹',suffix:'L',dec:1},sp:[5,6,6,8,7,9,10,12],dl:'<b>+₹62k</b> vs Nov'}];
+let kpiSpecAdmin=[{ic:window.I.building,lab:'Enrolled clients',c:{val:14},sp:[6,7,8,9,10,12,13,14],dl:'<b>+3</b> this month'},{ic:window.I.chat,lab:'Messages across clients',c:{val:38920,comma:true},sp:[20,24,22,28,30,34,36,39],dl:'last 30 days'},{ic:window.I.receipt,lab:'MRR',c:{val:84000,prefix:'₹',comma:true},sp:[40,45,50,58,64,70,78,84],dl:'<b>+18%</b> MoM'},{ic:window.I.users,lab:'Active workspaces',c:{val:12},sp:[6,7,8,9,10,11,11,12],dl:'2 onboarding'}];
+function kpis(){$('kpiRow').innerHTML=kpiSpecClient.map(kpiCard).join('');}
 function fillClient(){
-  $('dueTbl').innerHTML=DUE.map((d,i)=>`<tr onclick="openCust(${CUST.findIndex(c=>c.n===d.n)})"><td><div class="cust">${av(d.n,i)}<div><div class="nm">${esc(d.n)}</div><div class="ph">${esc(d.p)}</div></div></div></td><td style="font-weight:600">${d.amt}</td><td>${pill(d.s,d.when)}</td><td><div class="acts"><button class="mini g" onclick="event.stopPropagation()">Remind</button></div></td></tr>`).join('');
+  $('dueTbl').innerHTML=DUE.map((d,i)=>`<tr onclick="openCust(${CUST.findIndex(c=>c.n===d.n)})"><td><div class="cust">${av(d.n,i)}<div><div class="nm">${esc(d.n)}</div><div class="ph">${esc(d.p)}</div></div></div></td><td style="font-weight:600">${d.amt}</td><td>${pill(d.s,d.when)}</td><td><div class="acts"><button class="mini g" onclick="event.stopPropagation();act('reminder','${d.p}')">Remind</button></div></td></tr>`).join('');
   $('feed').innerHTML=FEED.map(f=>`<div class="fe"><div class="ic ${f.t}">${f.t==='g'?'✓':f.t==='a'?'!':'→'}</div><div><div class="tx"><b>${esc(f.h)}</b></div><div class="tx" style="color:var(--muted)">${esc(f.s)}</div><div class="tm">${esc(f.tm)}</div></div></div>`).join('');
   renderCust();
   $('docTbl').innerHTML=DOCS.map(d=>`<tr><td><div class="cust">${av(d.from,1)}<div class="nm">${esc(d.from)}</div></div></td><td style="font-weight:600">${esc(d.file)}</td><td>${pill(d.type==='pdf'?'info':'gray',d.type.toUpperCase())}</td><td style="color:var(--muted)">${esc(d.when)}</td><td><div class="acts"><button class="mini">Open</button><button class="mini">Save</button></div></td></tr>`).join('');
@@ -408,9 +412,9 @@ function fillClient(){
   $('threads').innerHTML=THREADS.map((t,k)=>`<div class="th ${k===0?'sel':''}">${av(t.n,t.i)}<div style="flex:1;min-width:0"><div class="nm">${esc(t.n)}<span>${t.tm}</span></div><div class="pv">${esc(t.pv)}</div></div></div>`).join('');
   $('cvBody').innerHTML=CHAT.map(c=>`<div class="bub ${c.d}">${esc(c.t)}<div class="tm">${c.m} ${c.d==='out'?'✓✓':''}</div></div>`).join('');
 }
-window.toggleAuto=(i)=>{AUTOS[i].on=!AUTOS[i].on;AUTOS[i].run=AUTOS[i].on?'Active':'Paused';fillClient();};
-function renderCust(){$('custTbl').innerHTML=CUST.map((c,i)=>`<tr onclick="openCust(${i})"><td><div class="cust">${av(c.n,i)}<div><div class="nm">${esc(c.n)}</div><div class="ph">${esc(c.p)}</div></div></div></td><td>${pill(c.s,c.s==='ok'?'Up to date':c.s==='warn'?'Payment due':'Awaiting doc')}</td><td style="color:var(--muted)">${esc(c.last)}</td><td style="font-weight:600">${c.out}</td><td><div class="acts"><button class="mini g" onclick="event.stopPropagation()">Remind</button><button class="mini" onclick="event.stopPropagation()">Invoice</button></div></td></tr>`).join('');}
-function fillAdmin(){const a=[{ic:window.I.building,lab:'Enrolled clients',c:{val:14},sp:[6,7,8,9,10,12,13,14],dl:'<b>+3</b> this month'},{ic:window.I.chat,lab:'Messages across clients',c:{val:38920,comma:true},sp:[20,24,22,28,30,34,36,39],dl:'last 30 days'},{ic:window.I.receipt,lab:'MRR',c:{val:84000,prefix:'₹',comma:true},sp:[40,45,50,58,64,70,78,84],dl:'<b>+18%</b> MoM'},{ic:window.I.users,lab:'Active workspaces',c:{val:12},sp:[6,7,8,9,10,11,11,12],dl:'2 onboarding'}];$('adminKpis').innerHTML=a.map(kpiCard).join('');renderOrgs();}
+window.toggleAuto=(i)=>{AUTOS[i].on=!AUTOS[i].on;if(!DEMO&&AUTOS[i]._id){sb.from('automations').update({enabled:AUTOS[i].on}).eq('id',AUTOS[i]._id);}else{AUTOS[i].run=AUTOS[i].on?'Active':'Paused';}fillClient();};
+function renderCust(){$('custTbl').innerHTML=CUST.map((c,i)=>`<tr onclick="openCust(${i})"><td><div class="cust">${av(c.n,i)}<div><div class="nm">${esc(c.n)}</div><div class="ph">${esc(c.p)}</div></div></div></td><td>${pill(c.s,c.s==='ok'?'Up to date':c.s==='warn'?'Payment due':'Awaiting doc')}</td><td style="color:var(--muted)">${esc(c.last)}</td><td style="font-weight:600">${c.out}</td><td><div class="acts"><button class="mini g" onclick="event.stopPropagation();act('reminder','${c.p}')">Remind</button><button class="mini" onclick="event.stopPropagation();act('invoice','${c.p}')">Invoice</button></div></td></tr>`).join('');}
+function fillAdmin(){$('adminKpis').innerHTML=kpiSpecAdmin.map(kpiCard).join('');renderOrgs();}
 function renderOrgs(){$('orgTbl').innerHTML=ORGS.map((o,i)=>`<tr><td><div class="cust">${av(o.n,i)}<div class="nm">${esc(o.n)}</div></div></td><td style="color:var(--muted)">${esc(o.w)}</td><td>${pill(o.plan==='Pro'?'info':'gray',o.plan)}</td><td>${pill(o.s,o.st)}</td><td style="color:var(--muted)">${o.when}</td></tr>`).join('');}
 
 const TITLES={overview:'Overview',customers:'Customers',messages:'Messages',documents:'Documents',broadcast:'Broadcast',campaigns:'Campaigns',automations:'Automations',reminders:'Reminders',invoices:'Invoices',clients:'Enrolled clients'};
@@ -431,11 +435,98 @@ window.signUp=async()=>{msg('');const{error}=await sb.auth.signUp({email:$('emai
 
 window.demo=(mode)=>{DEMO=true;if(mode==='toggle')role=(role==='client'?'admin':'client');else if(mode==='overview')role='client';$('login').classList.add('hidden');$('app').classList.remove('hidden');kpis();fillClient();fillAdmin();const adm=role==='admin';$('toggleRole').textContent=adm?'← Back to client view':'View Sangam admin →';if(adm){$('uname').textContent='Sangam InfoAnalytics';$('urole').textContent='Admin console';$('uava').textContent='SI';go('clients');}else{$('uname').textContent='Patel & Associates';$('urole').textContent='CA · Client workspace';$('uava').textContent='PA';go('overview');}};
 
+/* ---------- live data (real signed-in client/admin) ---------- */
+function setArr(a,rows){a.length=0;rows.forEach(r=>a.push(r));}
+function cap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);}
+function fmtDate(d){if(!d)return '';try{return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short'});}catch(e){return '';}}
+function fmtTime(d){if(!d)return '';try{return new Date(d).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}}
+function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('show'));setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),300);},2800);}
+
+window.act=async(kind,phone)=>{
+  if(DEMO)return toast(`Demo — this would send a WhatsApp ${kind} to ${phone}.`);
+  const{data:{session}}=await sb.auth.getSession();
+  const r=await fetch('/api/send-'+kind,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token},body:JSON.stringify({phone})});
+  const j=await r.json().catch(()=>({error:'failed'}));
+  toast(j.error?('Could not send: '+j.error):(cap(kind)+' sent to '+phone));
+};
+window.sendBroadcast=async()=>{
+  if(DEMO)return toast('Demo — this would broadcast to the selected audience.');
+  const body=(document.querySelector('#s-broadcast textarea')||{}).value||'';
+  const chip=(document.querySelector('#audChips .chip.on')||{}).textContent||'all';
+  const aud=/overdue/i.test(chip)?'overdue':/active/i.test(chip)?'active':'all';
+  const{data:{session}}=await sb.auth.getSession();
+  const r=await fetch('/api/broadcast',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token},body:JSON.stringify({audience:aud,body})});
+  const j=await r.json().catch(()=>({error:'failed'}));
+  toast(j.error?('Broadcast failed: '+j.error):('Broadcast sent to '+(j.sent||0)+' customers'));
+};
+
+async function boot(){
+  const{data:{user}}=await sb.auth.getUser();if(!user)return;
+  DEMO=false;
+  const db=$('demobar');if(db)db.style.display='none';
+  const tr=$('toggleRole');if(tr)tr.style.display='none';
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');
+  const{data:prof}=await sb.from('profiles').select('org_id,role').eq('id',user.id).maybeSingle();
+  if(prof&&prof.role==='admin'){await loadAdminLive();$('uname').textContent='Sangam InfoAnalytics';$('urole').textContent='Admin console';$('uava').textContent='SI';go('clients');return;}
+  if(!prof||!prof.org_id){$('uname').textContent=user.email;$('urole').textContent='No workspace yet';[CUST,DUE,FEED,DOCS,REM,INV,BCAST,CAMP,THREADS,CHAT,AUTOS].forEach(a=>setArr(a,[]));kpiSpecClient=kpiSpecClient.map(k=>({...k,c:{...k.c,val:0}}));kpis();fillClient();go('overview');return;}
+  const{data:org}=await sb.from('orgs').select('*').eq('id',prof.org_id).maybeSingle();
+  await loadClientLive(org||{id:prof.org_id});
+  $('uname').textContent=(org&&org.name)||'Workspace';$('urole').textContent='Client workspace';$('uava').textContent=((org&&org.name)||'W').slice(0,2).toUpperCase();
+  go('overview');
+}
+async function loadClientLive(org){
+  const rs=await Promise.all([
+    sb.from('contacts').select('*').order('name'),
+    sb.from('documents').select('*').order('received_at',{ascending:false}).limit(50),
+    sb.from('messages').select('*').order('created_at',{ascending:false}).limit(200),
+    sb.from('invoices').select('*').order('created_at',{ascending:false}).limit(50),
+    sb.from('reminders').select('*').order('created_at',{ascending:false}).limit(50),
+    sb.from('broadcasts').select('*').order('created_at',{ascending:false}).limit(20),
+    sb.from('campaigns').select('*').order('created_at',{ascending:false}).limit(20),
+    sb.from('automations').select('*').order('created_at'),
+  ]);
+  const[contacts,docs,msgs,invs,rems,bcs,camps,autos]=rs.map(r=>r.data||[]);
+  setArr(CUST,contacts.map(c=>({n:c.name,p:c.phone,s:'ok',last:'',out:'₹0'})));
+  setArr(DUE,invs.filter(v=>v.status!=='paid').slice(0,5).map(v=>({n:'',p:'',amt:v.amount?('₹'+v.amount):'—',when:cap(v.status||'due'),s:v.status==='overdue'?'warn':'info'})));
+  setArr(FEED,msgs.slice(0,6).map(m=>({t:m.direction==='out'?'b':'g',h:m.direction==='out'?'Message sent':'Message received',s:(m.body||'').slice(0,60),tm:fmtTime(m.created_at)})));
+  setArr(DOCS,docs.map(d=>({from:d.from_phone,file:d.filename||d.type,type:d.type,when:fmtDate(d.received_at)})));
+  setArr(REM,rems.map(r=>({n:'',m:cap(r.kind||'reminder'),s:r.status==='sent'?'ok':'info',st:cap(r.status||'pending'),when:fmtDate(r.sent_at||r.created_at)})));
+  setArr(INV,invs.map(v=>({id:v.invoice_no||'—',n:'',amt:v.amount?('₹'+v.amount):'—',s:v.status==='paid'?'ok':v.status==='overdue'?'warn':'info',st:cap(v.status||'draft'),when:fmtDate(v.sent_at||v.created_at)})));
+  setArr(BCAST,bcs.map(b=>({nm:b.name,aud:b.audience,sent:b.sent,del:b.delivered,read:b.read_count,when:fmtDate(b.created_at)})));
+  setArr(CAMP,camps.map(c=>({nm:c.name,aud:c.audience,st:cap(c.status),s:c.status==='running'?'info':c.status==='completed'?'ok':c.status==='draft'?'warn':'gray',sent:c.sent,read:c.read_count,rep:c.replied,pct:c.sent?Math.round(c.read_count/c.sent*100):0,when:fmtDate(c.starts_at||c.created_at)})));
+  const ICM={due_reminder:'clock',overdue_followup:'refresh',doc_followup:'doc',thankyou:'heart',noreply_followup:'chat'};
+  if(autos.length)setArr(AUTOS,autos.map(a=>({ic:ICM[a.kind]||'bolt',nm:a.name||cap(a.kind),trig:a.trigger_desc||'',act:a.action_desc||'',on:!!a.enabled,run:a.last_run?('last run '+fmtDate(a.last_run)):'not run yet',_id:a.id})));
+  const byP={};msgs.forEach(m=>{(byP[m.wa_phone]=byP[m.wa_phone]||[]).push(m);});
+  const phones=Object.keys(byP);
+  setArr(THREADS,phones.slice(0,20).map((p,i)=>{const c=contacts.find(x=>x.phone===p);return{n:c?c.name:p,i,pv:(byP[p][0].body||''),tm:fmtTime(byP[p][0].created_at)};}));
+  setArr(CHAT,(phones[0]?byP[phones[0]].slice().reverse():[]).map(m=>({d:m.direction==='out'?'out':'in',t:m.body||'',m:fmtTime(m.created_at)})));
+  const collected=invs.filter(v=>v.status==='paid').reduce((s,v)=>s+Number(v.amount||0),0);
+  kpiSpecClient=[
+    {ic:window.I.chat,lab:'Messages sent',c:{val:msgs.filter(m=>m.direction==='out').length,comma:true},sp:[1,2,2,3,3,4,5,6],dl:'all time'},
+    {ic:window.I.bell,lab:'Reminders delivered',c:{val:rems.filter(r=>r.status==='sent').length,comma:true},sp:[1,2,2,3,3,4,4,5],dl:'sent so far'},
+    {ic:window.I.doc,lab:'Documents received',c:{val:docs.length},sp:[1,1,2,2,3,3,4,4],dl:'in your inbox'},
+    {ic:window.I.receipt,lab:'Collected',c:{val:collected,prefix:'₹',comma:true},sp:[1,2,3,4,5,6,7,8],dl:'from paid invoices'},
+  ];
+  kpis();fillClient();
+}
+async function loadAdminLive(){
+  const{data:orgs}=await sb.from('orgs').select('*').order('created_at',{ascending:false});
+  const list=orgs||[];
+  setArr(ORGS,list.map(o=>({n:o.name,w:o.phone_number_id||'Pending connect',plan:cap(o.plan||'trial'),s:o.status==='active'?'ok':'info',st:cap(o.status||'active'),when:fmtDate(o.created_at)})));
+  kpiSpecAdmin=[
+    {ic:window.I.building,lab:'Enrolled clients',c:{val:list.length},sp:[1,2,3,4,5,6,7,8],dl:'total'},
+    {ic:window.I.chat,lab:'Active workspaces',c:{val:list.filter(o=>o.status==='active').length},sp:[1,2,3,4,5,6,7,8],dl:'live now'},
+    {ic:window.I.receipt,lab:'On Pro plan',c:{val:list.filter(o=>/pro/i.test(o.plan||'')).length},sp:[1,1,2,2,3,3,4,4],dl:'paid'},
+    {ic:window.I.users,lab:'Onboarding',c:{val:list.filter(o=>o.status!=='active').length},sp:[1,1,1,2,2,2,3,3],dl:'in setup'},
+  ];
+  fillAdmin();
+}
+
 const MARK=`<svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="2" y="7" width="15" height="12" rx="6" stroke="currentColor" stroke-width="2.4"/><rect x="9" y="7" width="15" height="12" rx="6" stroke="currentColor" stroke-width="2.4" opacity=".65"/></svg>`;
 function paintIcons(){document.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=(window.I&&window.I[e.dataset.ic])||'';});if($('logomark'))$('logomark').innerHTML=MARK;if($('logomark2'))$('logomark2').innerHTML=MARK;paintThemeIcons(document.documentElement.getAttribute('data-theme')||'light');}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',paintIcons);else paintIcons();
 
-sb.auth.getSession().then(({data:{session}})=>{ if(session) window.demo('overview'); });
+sb.auth.getSession().then(({data:{session}})=>{ if(session) boot(); });
 </script>
 <script>
 window.I={
