@@ -20,8 +20,8 @@
     --ink:#1b2333; --ink2:#44506a; --muted:#6b7488; --faint:#9aa0ae; --primary-tint:#ecedf5;
     --ok:#2f8f5b; --okbg:#e6f3ec; --warn:#b07d12; --warnbg:#f7edd6; --info:#3a63b8; --infobg:#e9eff8;
     --bubin:#ffffff; --bubout:#e4f0e4; --convbg:#f1efe8;
-    --shadow:0 1px 2px rgba(23,33,63,.06),0 1px 3px rgba(23,33,63,.05);
-    --shadow-lg:0 18px 40px rgba(23,33,63,.16); --r:14px; --ease:cubic-bezier(.2,.6,.2,1);
+    --shadow:0 1px 2px rgba(23,33,63,.04),0 6px 16px rgba(23,33,63,.07);
+    --shadow-lg:0 22px 50px rgba(23,33,63,.20); --r:14px; --ease:cubic-bezier(.2,.7,.2,1);
   }
   html[data-theme="dark"]{
     --primary:#4660b4; --primary-strong:#3a52a0;
@@ -131,7 +131,7 @@
 <style>
   .shell{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
   /* CHROME (primary navy) */
-  .side{background:var(--chrome);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;transition:background-color .35s ease}
+  .side{background:var(--chrome);background-image:linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;transition:background-color .35s ease}
   .side .top{padding:19px 18px 14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:#fff}
   #logomark2{color:var(--accent);display:inline-flex}
   .side nav{padding:8px 12px;display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
@@ -161,13 +161,21 @@
   .kpi .lab .ic svg{width:15px;height:15px}
   .content{padding:24px 28px 48px;max-width:1240px;width:100%}
   .demobar{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);color:var(--accent-strong);border-radius:12px;padding:10px 14px;font-size:12.5px;display:flex;align-items:center;gap:10px;margin-bottom:20px}
-  .section{display:none} .section.on{display:block;animation:sect .3s var(--ease)}
+  .section{display:none} .section.on{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .section.on .kpi,.section.on>.panel,.section.on .grid2>.panel,.section.on>.msgs,.section.on .cards>.ccard,.section.on #autoList>.auto{animation:rise .5s var(--ease) both}
+  .section.on .kpi:nth-child(2){animation-delay:.07s}.section.on .kpi:nth-child(3){animation-delay:.14s}.section.on .kpi:nth-child(4){animation-delay:.21s}
+  .section.on .grid2>.panel:nth-child(1){animation-delay:.26s}.section.on .grid2>.panel:nth-child(2){animation-delay:.34s}
+  .section.on .cards>.ccard:nth-child(2){animation-delay:.08s}.section.on .cards>.ccard:nth-child(3){animation-delay:.16s}.section.on .cards>.ccard:nth-child(4){animation-delay:.24s}
+  .section.on #autoList>.auto:nth-child(2){animation-delay:.06s}.section.on #autoList>.auto:nth-child(3){animation-delay:.12s}.section.on #autoList>.auto:nth-child(4){animation-delay:.18s}.section.on #autoList>.auto:nth-child(5){animation-delay:.24s}
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .3s ease,border-color .3s ease}
   .kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
   .kpi .lab{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;gap:7px}
   .kpi .lab .ic{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-strong)}
-  .kpi .num{font-size:27px;font-weight:700;margin:12px 0 3px;letter-spacing:-.5px;color:var(--ink)}
+  .kpi .numrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:13px 0 4px}
+  .kpi .num{font-size:30px;font-weight:700;letter-spacing:-1px;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+  .spark{flex:none;opacity:.9} .spark svg{display:block} .spark polyline{stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .kpi .delta{font-size:12px;color:var(--muted)} .kpi .delta b{color:var(--ok)}
   .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px;transition:background-color .3s ease,border-color .3s ease}
@@ -381,7 +389,12 @@ const CAMP=[{nm:'New GST service launch',aud:'Prospects · 320',st:'Running',s:'
 const AUTOS=[{ic:'clock',nm:'Payment due reminder',trig:'3 days before an invoice due date',act:'Send WhatsApp payment reminder',on:true,run:'214 sent this month'},{ic:'refresh',nm:'Overdue follow-up',trig:'2 days after due date, if still unpaid',act:'Send follow-up with payment link',on:true,run:'63 sent this month'},{ic:'doc',nm:'Document request follow-up',trig:'No document received within 3 days',act:'Nudge the customer for documents',on:true,run:'29 sent this month'},{ic:'heart',nm:'Payment thank-you',trig:'a payment is received',act:'Send an automatic thank-you',on:true,run:'98 sent this month'},{ic:'chat',nm:'No-reply follow-up',trig:'a customer hasn’t replied in 24 hours',act:'Send a gentle follow-up message',on:false,run:'Paused'}];
 const pill=(s,t)=>`<span class="pill ${s}"><span class="dot"></span>${t}</span>`;
 
-function kpis(){const d=[{ic:window.I.chat,lab:'Messages sent',num:'1,284',dl:'<b>+12%</b> vs last week'},{ic:window.I.bell,lab:'Reminders delivered',num:'342',dl:'98% delivery rate'},{ic:window.I.doc,lab:'Documents received',num:'57',dl:'9 awaiting review'},{ic:window.I.receipt,lab:'Collected this month',num:'₹3.9L',dl:'<b>+₹62k</b> vs Nov'}];$('kpiRow').innerHTML=d.map(k=>`<div class="kpi"><div class="lab"><span class="ic">${k.ic}</span>${k.lab}</div><div class="num">${k.num}</div><div class="delta">${k.dl}</div></div>`).join('');}
+function sparkline(d){const w=66,h=26,mx=Math.max(...d),mn=Math.min(...d),r=(mx-mn)||1;const p=d.map((v,i)=>`${(i/(d.length-1)*w).toFixed(1)},${(h-2-((v-mn)/r)*(h-5)).toFixed(1)}`).join(' ');return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" preserveAspectRatio="none"><polyline points="${p}"/></svg>`;}
+function kpiCard(k){const init=(k.c.prefix||'')+'0'+(k.c.suffix||'');return `<div class="kpi"><div class="lab"><span class="ic">${k.ic}</span>${k.lab}</div><div class="numrow"><div class="num" data-count='${JSON.stringify(k.c)}'>${init}</div><div class="spark">${sparkline(k.sp)}</div></div><div class="delta">${k.dl}</div></div>`;}
+function countUp(el,c,dur=1000){const t0=performance.now();const fmt=v=>{let s=c.dec?v.toFixed(c.dec):(c.comma?Math.round(v).toLocaleString('en-IN'):String(Math.round(v)));return (c.prefix||'')+s+(c.suffix||'');};function step(now){let p=Math.min((now-t0)/dur,1);p=1-Math.pow(1-p,3);el.textContent=fmt(c.val*p);if(p<1)requestAnimationFrame(step);else el.textContent=fmt(c.val);}requestAnimationFrame(step);}
+function animateSection(sec){const root=$('s-'+sec);if(!root)return;root.querySelectorAll('.num[data-count]').forEach(el=>{try{countUp(el,JSON.parse(el.dataset.count))}catch(e){}});root.querySelectorAll('.bar>i[data-w]').forEach(b=>{b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.width=b.dataset.w+'%';}));});}
+
+function kpis(){const d=[{ic:window.I.chat,lab:'Messages sent',c:{val:1284,comma:true},sp:[4,6,5,8,7,10,12,14],dl:'<b>+12%</b> vs last week'},{ic:window.I.bell,lab:'Reminders delivered',c:{val:342,comma:true},sp:[8,7,9,8,11,10,12,13],dl:'98% delivery rate'},{ic:window.I.doc,lab:'Documents received',c:{val:57},sp:[2,3,3,5,4,6,5,7],dl:'9 awaiting review'},{ic:window.I.receipt,lab:'Collected this month',c:{val:3.9,prefix:'₹',suffix:'L',dec:1},sp:[5,6,6,8,7,9,10,12],dl:'<b>+₹62k</b> vs Nov'}];$('kpiRow').innerHTML=d.map(kpiCard).join('');}
 function fillClient(){
   $('dueTbl').innerHTML=DUE.map((d,i)=>`<tr onclick="openCust(${CUST.findIndex(c=>c.n===d.n)})"><td><div class="cust">${av(d.n,i)}<div><div class="nm">${esc(d.n)}</div><div class="ph">${esc(d.p)}</div></div></div></td><td style="font-weight:600">${d.amt}</td><td>${pill(d.s,d.when)}</td><td><div class="acts"><button class="mini g" onclick="event.stopPropagation()">Remind</button></div></td></tr>`).join('');
   $('feed').innerHTML=FEED.map(f=>`<div class="fe"><div class="ic ${f.t}">${f.t==='g'?'✓':f.t==='a'?'!':'→'}</div><div><div class="tx"><b>${esc(f.h)}</b></div><div class="tx" style="color:var(--muted)">${esc(f.s)}</div><div class="tm">${esc(f.tm)}</div></div></div>`).join('');
@@ -390,18 +403,18 @@ function fillClient(){
   $('remTbl').innerHTML=REM.map(r=>`<tr><td><div class="nm" style="font-weight:600">${esc(r.n)}</div></td><td style="color:var(--ink2)">${esc(r.m)}</td><td>${pill(r.s,r.st)}</td><td style="color:var(--muted)">${esc(r.when)}</td></tr>`).join('');
   $('invTbl').innerHTML=INV.map(v=>`<tr><td style="font-weight:700;color:var(--primary)">${v.id}</td><td>${esc(v.n)}</td><td style="font-weight:600">${v.amt}</td><td>${pill(v.s,v.st)}</td><td style="color:var(--muted)">${v.when}</td></tr>`).join('');
   $('bcTbl').innerHTML=BCAST.map(b=>`<tr><td style="font-weight:600">${esc(b.nm)}</td><td style="color:var(--muted)">${esc(b.aud)}</td><td>${b.sent}</td><td>${b.del}</td><td style="font-weight:600">${b.read}</td><td style="color:var(--muted)">${b.when}</td></tr>`).join('');
-  $('campCards').innerHTML=CAMP.map(c=>`<div class="ccard"><div class="ch"><div><div class="nm">${esc(c.nm)}</div><div class="mt">${esc(c.aud)} · ${esc(c.when)}</div></div>${pill(c.s,c.st)}</div><div class="stats"><div class="stat"><div class="v">${c.sent}</div><div class="l">Sent</div></div><div class="stat"><div class="v">${c.read}</div><div class="l">Read</div></div><div class="stat"><div class="v">${c.rep}</div><div class="l">Replied</div></div></div><div class="bar"><i style="width:${c.pct}%"></i></div><div style="font-size:11.5px;color:var(--muted);margin-top:6px">${c.pct}% read rate</div></div>`).join('');
+  $('campCards').innerHTML=CAMP.map(c=>`<div class="ccard"><div class="ch"><div><div class="nm">${esc(c.nm)}</div><div class="mt">${esc(c.aud)} · ${esc(c.when)}</div></div>${pill(c.s,c.st)}</div><div class="stats"><div class="stat"><div class="v">${c.sent}</div><div class="l">Sent</div></div><div class="stat"><div class="v">${c.read}</div><div class="l">Read</div></div><div class="stat"><div class="v">${c.rep}</div><div class="l">Replied</div></div></div><div class="bar"><i data-w="${c.pct}" style="width:0"></i></div><div style="font-size:11.5px;color:var(--muted);margin-top:6px">${c.pct}% read rate</div></div>`).join('');
   $('autoList').innerHTML=AUTOS.map((a,i)=>`<div class="auto"><div class="ai">${window.I[a.ic]||''}</div><div style="flex:1"><div class="nm">${esc(a.nm)}</div><div class="rule"><b>When</b> ${esc(a.trig)} → <b>then</b> ${esc(a.act)}</div><div class="run">${esc(a.run)}</div></div><button class="sw ${a.on?'on':''}" onclick="toggleAuto(${i})"></button></div>`).join('');
   $('threads').innerHTML=THREADS.map((t,k)=>`<div class="th ${k===0?'sel':''}">${av(t.n,t.i)}<div style="flex:1;min-width:0"><div class="nm">${esc(t.n)}<span>${t.tm}</span></div><div class="pv">${esc(t.pv)}</div></div></div>`).join('');
   $('cvBody').innerHTML=CHAT.map(c=>`<div class="bub ${c.d}">${esc(c.t)}<div class="tm">${c.m} ${c.d==='out'?'✓✓':''}</div></div>`).join('');
 }
 window.toggleAuto=(i)=>{AUTOS[i].on=!AUTOS[i].on;AUTOS[i].run=AUTOS[i].on?'Active':'Paused';fillClient();};
 function renderCust(){$('custTbl').innerHTML=CUST.map((c,i)=>`<tr onclick="openCust(${i})"><td><div class="cust">${av(c.n,i)}<div><div class="nm">${esc(c.n)}</div><div class="ph">${esc(c.p)}</div></div></div></td><td>${pill(c.s,c.s==='ok'?'Up to date':c.s==='warn'?'Payment due':'Awaiting doc')}</td><td style="color:var(--muted)">${esc(c.last)}</td><td style="font-weight:600">${c.out}</td><td><div class="acts"><button class="mini g" onclick="event.stopPropagation()">Remind</button><button class="mini" onclick="event.stopPropagation()">Invoice</button></div></td></tr>`).join('');}
-function fillAdmin(){const a=[{ic:window.I.building,lab:'Enrolled clients',num:'14',dl:'<b>+3</b> this month'},{ic:window.I.chat,lab:'Messages across clients',num:'38,920',dl:'last 30 days'},{ic:window.I.receipt,lab:'MRR',num:'₹84,000',dl:'<b>+18%</b> MoM'},{ic:window.I.users,lab:'Active workspaces',num:'12',dl:'2 onboarding'}];$('adminKpis').innerHTML=a.map(k=>`<div class="kpi"><div class="lab"><span class="ic">${k.ic}</span>${k.lab}</div><div class="num">${k.num}</div><div class="delta">${k.dl}</div></div>`).join('');renderOrgs();}
+function fillAdmin(){const a=[{ic:window.I.building,lab:'Enrolled clients',c:{val:14},sp:[6,7,8,9,10,12,13,14],dl:'<b>+3</b> this month'},{ic:window.I.chat,lab:'Messages across clients',c:{val:38920,comma:true},sp:[20,24,22,28,30,34,36,39],dl:'last 30 days'},{ic:window.I.receipt,lab:'MRR',c:{val:84000,prefix:'₹',comma:true},sp:[40,45,50,58,64,70,78,84],dl:'<b>+18%</b> MoM'},{ic:window.I.users,lab:'Active workspaces',c:{val:12},sp:[6,7,8,9,10,11,11,12],dl:'2 onboarding'}];$('adminKpis').innerHTML=a.map(kpiCard).join('');renderOrgs();}
 function renderOrgs(){$('orgTbl').innerHTML=ORGS.map((o,i)=>`<tr><td><div class="cust">${av(o.n,i)}<div class="nm">${esc(o.n)}</div></div></td><td style="color:var(--muted)">${esc(o.w)}</td><td>${pill(o.plan==='Pro'?'info':'gray',o.plan)}</td><td>${pill(o.s,o.st)}</td><td style="color:var(--muted)">${o.when}</td></tr>`).join('');}
 
 const TITLES={overview:'Overview',customers:'Customers',messages:'Messages',documents:'Documents',broadcast:'Broadcast',campaigns:'Campaigns',automations:'Automations',reminders:'Reminders',invoices:'Invoices',clients:'Enrolled clients'};
-window.go=(sec)=>{document.querySelectorAll('.section').forEach(s=>s.classList.remove('on'));$('s-'+sec).classList.add('on');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.sec===sec));$('pageTitle').textContent=TITLES[sec]||'Overview';};
+window.go=(sec)=>{document.querySelectorAll('.section').forEach(s=>s.classList.remove('on'));$('s-'+sec).classList.add('on');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.sec===sec));$('pageTitle').textContent=TITLES[sec]||'Overview';animateSection(sec);};
 $('nav').addEventListener('click',e=>{const b=e.target.closest('.nav');if(b)go(b.dataset.sec)});
 $('audChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#audChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');});
 
