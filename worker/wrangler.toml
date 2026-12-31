@@ -1,0 +1,12 @@
+name = "sangam-wa-desk"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+# Non-secret settings
+[vars]
+VERIFY_TOKEN = "sangam_verify_123"
+# SUPABASE_URL is safe to keep here; the SERVICE key must be a secret (see below).
+SUPABASE_URL = "https://YOUR-PROJECT.supabase.co"
+
+# Secrets — do NOT put these here. Set them with:
+#   npx wrangler secret put SUPABASE_SERVICE_KEY
