@@ -4,38 +4,52 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sangam WhatsApp Desk</title>
-<meta name="claude:search" content="Sangam WhatsApp Desk — a premium SaaS dashboard for a WhatsApp messaging product for Chartered Accountants and small businesses. Users sign in to see KPIs, manage customers, send bill reminders and invoices over WhatsApp, review documents customers send back, and read conversation threads. Includes a Sangam admin console and a self-contained demo. Looks like a modern fintech app such as Mercury." />
+<meta name="claude:search" content="Sangam WhatsApp Desk — a premium light/dark SaaS dashboard for a WhatsApp messaging product for Chartered Accountants and small businesses. Users manage customers, send bill reminders and invoices, run broadcasts and marketing campaigns, set up auto-reminders and auto-follow-up automations, review received documents, and read conversation threads, with a Sangam admin console. Looks like a modern fintech app such as Mercury." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var _t=localStorage.getItem('wadesk-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',_t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
 <style>
   :root{
     --cyan:#2FD3E6; --blue:#2B9BF5; --deep:#1E5AD6;
     --grad:linear-gradient(135deg,#2FD3E6 0%,#2B9BF5 55%,#1E5AD6 100%);
+    --bg:#f6f8fc; --card:#ffffff; --elev:#ffffff; --field:#fcfdff;
+    --line:#e9eef5; --line2:#f1f5f9; --hover:#f7faff;
     --ink:#0e1726; --ink2:#334155; --muted:#6b7a90; --faint:#95a2b3;
-    --bg:#f6f8fc; --card:#ffffff; --line:#e9eef5; --line2:#f1f5f9;
+    --soft:#eef5ff; --accent-ink:#1E5AD6;
     --ok:#15935a; --okbg:#e7f6ee; --warn:#b26a00; --warnbg:#fdf0da; --info:#1f6fd6; --infobg:#e7f0fd;
+    --bubin:#ffffff; --bubout:#dcf6e4; --convbg:#f5f8fc;
     --shadow:0 1px 2px rgba(16,27,45,.04),0 1px 3px rgba(16,27,45,.06);
-    --shadow-lg:0 10px 30px rgba(16,27,45,.10);
-    --r:14px;
+    --shadow-lg:0 10px 30px rgba(16,27,45,.12); --r:14px;
   }
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.45}
-  .hidden{display:none!important}
-  button{font-family:inherit}
+  html[data-theme="dark"]{
+    --bg:#0a111e; --card:#121b2b; --elev:#0e1726; --field:#0e1726;
+    --line:#223049; --line2:#1a2435; --hover:#17223a;
+    --ink:#e9eef6; --ink2:#c4d0e0; --muted:#8696ad; --faint:#5f6f86;
+    --soft:rgba(43,155,245,.16); --accent-ink:#8ec2ff;
+    --ok:#43d492; --okbg:rgba(37,190,120,.16); --warn:#e0a93a; --warnbg:rgba(214,158,46,.18); --info:#5aa7f5; --infobg:rgba(43,155,245,.16);
+    --bubin:#1b2638; --bubout:#17402c; --convbg:#0b1320;
+    --shadow:0 1px 2px rgba(0,0,0,.35); --shadow-lg:0 14px 40px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.45;transition:background .2s,color .2s}
+  .hidden{display:none!important} button{font-family:inherit}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   .btn{border:1px solid transparent;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
   .btn.primary{background:var(--grad);color:#fff;box-shadow:0 2px 8px rgba(43,155,245,.30)}
-  .btn.primary:hover{filter:brightness(1.04)}
-  .btn.light{background:#fff;border-color:var(--line);color:var(--ink2)}
-  .btn.light:hover{background:#fafcff;border-color:#d8e2ee}
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn.light{background:var(--card);border-color:var(--line);color:var(--ink2)}
+  .btn.light:hover{background:var(--hover);border-color:var(--blue)}
   .btn.sm{padding:6px 11px;font-size:12.5px}
-  .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
-  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;letter-spacing:.1px}
-  .pill.ok{background:var(--okbg);color:var(--ok)} .pill.warn{background:var(--warnbg);color:var(--warn)} .pill.info{background:var(--infobg);color:var(--info)} .pill.gray{background:#eef2f7;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px}
+  .pill.ok{background:var(--okbg);color:var(--ok)} .pill.warn{background:var(--warnbg);color:var(--warn)} .pill.info{background:var(--infobg);color:var(--info)} .pill.gray{background:var(--line2);color:var(--muted)}
   .dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
   .ava{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;color:#fff;flex:none}
+  .sw{width:40px;height:23px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;border:0;flex:none;transition:background .15s}
+  .sw.on{background:var(--grad)}
+  .sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .sw.on::after{left:19px}
+  .bar{height:7px;border-radius:999px;background:var(--line2);overflow:hidden}.bar>i{display:block;height:100%;background:var(--grad)}
 </style>
 </head>
 <body>
@@ -44,7 +58,7 @@
 <div id="login">
 <style>
   #login{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
-  #login .brandside{background:var(--grad);color:#fff;padding:56px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  #login .brandside{background:var(--grad);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
   #login .brandside::after{content:"";position:absolute;right:-120px;bottom:-120px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.08)}
   #login .brandside::before{content:"";position:absolute;right:60px;top:-80px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
   #login .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;position:relative;z-index:1}
@@ -55,34 +69,37 @@
   #login .feat{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500}
   #login .feat .fi{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}
   #login .foot{position:relative;z-index:1;font-size:12.5px;opacity:.8}
-  #login .formside{display:flex;align-items:center;justify-content:center;padding:40px}
+  #login .formside{display:flex;align-items:center;justify-content:center;padding:40px;background:var(--bg);position:relative}
+  #login .tt{position:absolute;top:22px;right:24px}
   #login .fcard{width:100%;max-width:360px}
-  #login .fcard h2{font-size:22px;margin:0 0 6px;font-weight:700;letter-spacing:-.3px}
+  #login .fcard h2{font-size:22px;margin:0 0 6px;font-weight:700;letter-spacing:-.3px;color:var(--ink)}
   #login .fcard .sub{color:var(--muted);font-size:13.5px;margin:0 0 26px}
   #login label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:0 0 6px}
-  #login .inp{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;font-size:14px;margin-bottom:15px;background:#fcfdff;font-family:inherit}
-  #login .inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,155,245,.12);background:#fff}
+  #login .inp{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;font-size:14px;margin-bottom:15px;background:var(--field);font-family:inherit;color:var(--ink)}
+  #login .inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,155,245,.14);background:var(--card)}
   #login .big{width:100%;justify-content:center;padding:12px}
   #login .alt{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
   #login .link{color:var(--blue);font-weight:600;cursor:pointer;background:none;border:0}
   #login .demorow{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
   #login .msg{font-size:12.5px;min-height:16px;margin-top:8px}
+  .tbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
   @media(max-width:860px){#login{grid-template-columns:1fr} #login .brandside{display:none}}
 </style>
   <div class="brandside">
     <div class="logo"><span id="logomark"></span> Sangam InfoAnalytics</div>
     <div class="hero">
       <h1>WhatsApp, run like a business.</h1>
-      <p>Send bill reminders and invoices to your clients on WhatsApp, collect documents back, and keep every conversation in one clean workspace.</p>
+      <p>Send bill reminders and invoices, broadcast to every client, automate follow-ups, and keep every conversation in one clean workspace.</p>
       <div class="feats">
-        <div class="feat"><span class="fi">⏰</span> Automated bill &amp; payment reminders</div>
-        <div class="feat"><span class="fi">📄</span> Send invoices, receive documents</div>
+        <div class="feat"><span class="fi">📣</span> Broadcasts &amp; marketing campaigns</div>
+        <div class="feat"><span class="fi">🤖</span> Automated reminders &amp; follow-ups</div>
         <div class="feat"><span class="fi">💬</span> Every client chat in one inbox</div>
       </div>
     </div>
     <div class="foot">© 2026 Sangam InfoAnalytics · Secure, private workspace per client</div>
   </div>
   <div class="formside">
+    <button class="tbtn tt" data-themeicon onclick="toggleTheme()"></button>
     <div class="fcard">
       <h2>Welcome back</h2>
       <p class="sub">Sign in to your WhatsApp Desk.</p>
@@ -102,100 +119,106 @@
 <div id="app" class="hidden">
 <style>
   .shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-  /* sidebar */
-  .side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-  .side .top{padding:18px 18px 12px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+  .side{background:var(--elev);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+  .side .top{padding:18px 18px 12px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--ink)}
   .side nav{padding:8px 12px;display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
   .side .grp{font-size:10.5px;font-weight:700;letter-spacing:.7px;color:var(--faint);text-transform:uppercase;margin:14px 10px 6px}
-  .nav{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:var(--ink2);font-weight:500;font-size:13.5px;cursor:pointer;border:0;background:none;width:100%;text-align:left;position:relative}
+  .nav{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:var(--ink2);font-weight:500;font-size:13.5px;cursor:pointer;border:0;background:none;width:100%;text-align:left}
   .nav svg{width:19px;height:19px;flex:none;color:var(--faint)}
-  .nav:hover{background:var(--line2)}
-  .nav.active{background:#eef5ff;color:var(--deep);font-weight:600}
+  .nav:hover{background:var(--hover)}
+  .nav.active{background:var(--soft);color:var(--accent-ink);font-weight:600}
   .nav.active svg{color:var(--blue)}
   .nav .badge{margin-left:auto;background:var(--grad);color:#fff;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px}
   .side .user{border-top:1px solid var(--line);padding:12px;display:flex;align-items:center;gap:10px}
-  .side .user .nm{font-size:13px;font-weight:600;line-height:1.2} .side .user .rl{font-size:11.5px;color:var(--muted)}
-  /* main */
+  .side .user .nm{font-size:13px;font-weight:600;line-height:1.2;color:var(--ink)} .side .user .rl{font-size:11.5px;color:var(--muted)}
   .main{display:flex;flex-direction:column;min-width:0}
-  .topbar{height:64px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 28px;position:sticky;top:0;z-index:20}
-  .topbar h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.3px}
+  .topbar{height:64px;background:var(--elev);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 24px;position:sticky;top:0;z-index:20}
+  .topbar h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.3px;color:var(--ink)}
   .topbar .spacer{flex:1}
-  .search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--muted);font-size:13px;width:260px}
+  .search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--muted);font-size:13px;width:250px}
   .search input{border:0;background:none;outline:none;font-family:inherit;font-size:13px;width:100%;color:var(--ink)}
-  .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);position:relative}
-  .iconbtn .ndot{position:absolute;top:9px;right:10px;width:7px;height:7px;background:#e5484d;border-radius:50%;border:1.5px solid #fff}
+  .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);position:relative}
+  .iconbtn .ndot{position:absolute;top:9px;right:10px;width:7px;height:7px;background:#e5484d;border-radius:50%;border:1.5px solid var(--card)}
   .iconbtn svg{width:19px;height:19px} .search svg{width:16px;height:16px;flex:none;color:var(--muted)}
   .nav i,.search i,.iconbtn i,.kpi .lab .ic{display:inline-flex;align-items:center;justify-content:center}
   .kpi .lab .ic svg{width:15px;height:15px}
-  .content{padding:24px 28px 40px;max-width:1240px;width:100%}
-  .demobar{background:linear-gradient(90deg,#fff7e8,#fffdf7);border:1px solid #f6e3b8;color:#8a5b00;border-radius:12px;padding:10px 14px;font-size:12.5px;display:flex;align-items:center;gap:10px;margin-bottom:20px}
+  .content{padding:24px 28px 48px;max-width:1240px;width:100%}
+  .demobar{background:var(--warnbg);border:1px solid transparent;color:var(--warn);border-radius:12px;padding:10px 14px;font-size:12.5px;display:flex;align-items:center;gap:10px;margin-bottom:20px}
   .section{display:none} .section.on{display:block}
-  .page-h{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
-  .page-h .t{font-size:20px;font-weight:700;letter-spacing:-.3px} .page-h .d{color:var(--muted);font-size:13px;margin-top:3px}
-  /* kpi */
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
   .kpi .lab{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;gap:7px}
-  .kpi .lab .ic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#eef5ff;color:var(--blue)}
-  .kpi .num{font-size:27px;font-weight:700;margin:12px 0 3px;letter-spacing:-.5px}
+  .kpi .lab .ic{width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--blue)}
+  .kpi .num{font-size:27px;font-weight:700;margin:12px 0 3px;letter-spacing:-.5px;color:var(--ink)}
   .kpi .delta{font-size:12px;color:var(--muted)} .kpi .delta b{color:var(--ok)}
-  /* cards & grid */
   .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
   .panel .hd{padding:15px 18px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between}
-  .panel .hd h3{margin:0;font-size:14px;font-weight:700} .panel .hd a{font-size:12.5px;color:var(--blue);font-weight:600;cursor:pointer}
-  .panel .bd{padding:6px 6px}
+  .panel .hd h3{margin:0;font-size:14px;font-weight:700;color:var(--ink)} .panel .hd a{font-size:12.5px;color:var(--blue);font-weight:600;cursor:pointer}
   table{width:100%;border-collapse:collapse}
   th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--faint);padding:10px 12px}
-  td{padding:11px 12px;border-top:1px solid var(--line2);font-size:13.5px;vertical-align:middle}
-  tbody tr{cursor:pointer} tbody tr:hover{background:#fafcff}
+  td{padding:11px 12px;border-top:1px solid var(--line2);font-size:13.5px;vertical-align:middle;color:var(--ink)}
+  tbody tr{cursor:pointer} tbody tr:hover{background:var(--hover)}
   .cust{display:flex;align-items:center;gap:11px} .cust .nm{font-weight:600} .cust .ph{font-size:12px;color:var(--muted)}
   .row-inp{display:flex;gap:9px;padding:12px}
-  .row-inp input{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-family:inherit;background:#fcfdff}
-  .row-inp input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,155,245,.1)}
+  .row-inp input,.row-inp textarea{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-family:inherit;background:var(--field);color:var(--ink)}
+  .row-inp input:focus,.row-inp textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,155,245,.12)}
   .acts{display:flex;gap:7px;justify-content:flex-end}
-  .mini{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
-  .mini:hover{border-color:#cfe0f5;color:var(--deep)}
-  .mini.g{background:var(--grad);color:#fff;border-color:transparent}
+  .mini{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+  .mini:hover{border-color:var(--blue);color:var(--accent-ink)} .mini.g{background:var(--grad);color:#fff;border-color:transparent}
   .feed{padding:4px 2px}
-  .fe{display:flex;gap:12px;padding:11px 14px;border-radius:10px}
-  .fe:hover{background:#fafcff}
+  .fe{display:flex;gap:12px;padding:11px 14px;border-radius:10px}.fe:hover{background:var(--hover)}
   .fe .ic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
-  .fe .ic.b{background:#e7f0fd;color:var(--info)} .fe .ic.g{background:var(--okbg);color:var(--ok)} .fe .ic.a{background:var(--warnbg);color:var(--warn)}
-  .fe .tx{font-size:13px} .fe .tx b{font-weight:600} .fe .tm{font-size:11.5px;color:var(--faint);margin-top:2px}
+  .fe .ic.b{background:var(--infobg);color:var(--info)} .fe .ic.g{background:var(--okbg);color:var(--ok)} .fe .ic.a{background:var(--warnbg);color:var(--warn)}
+  .fe .tx{font-size:13px;color:var(--ink)} .fe .tx b{font-weight:600} .fe .tm{font-size:11.5px;color:var(--faint);margin-top:2px}
   /* messages */
-  .msgs{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 200px);min-height:440px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  .msgs{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 200px);min-height:440px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
   .threads{border-right:1px solid var(--line);overflow:auto}
   .th{display:flex;gap:11px;padding:13px 15px;border-bottom:1px solid var(--line2);cursor:pointer}
-  .th:hover,.th.sel{background:#f2f8ff}
-  .th .nm{font-weight:600;font-size:13.5px;display:flex;justify-content:space-between}
+  .th:hover{background:var(--hover)} .th.sel{background:var(--soft)}
+  .th .nm{font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;color:var(--ink)}
   .th .nm span{font-size:11px;color:var(--faint);font-weight:500}
   .th .pv{font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
-  .conv{display:flex;flex-direction:column;background:#f5f8fc}
-  .conv .ch{padding:13px 18px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:11px}
+  .conv{display:flex;flex-direction:column;background:var(--convbg)}
+  .conv .ch{padding:13px 18px;border-bottom:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:11px}
   .conv .body{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:10px}
-  .bub{max-width:66%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.4;box-shadow:0 1px 1px rgba(16,27,45,.05)}
-  .bub.in{background:#fff;border-top-left-radius:4px;align-self:flex-start}
-  .bub.out{background:#dcf6e4;border-top-right-radius:4px;align-self:flex-end}
+  .bub{max-width:66%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.4;box-shadow:0 1px 1px rgba(16,27,45,.06);color:var(--ink)}
+  .bub.in{background:var(--bubin);border-top-left-radius:4px;align-self:flex-start}
+  .bub.out{background:var(--bubout);border-top-right-radius:4px;align-self:flex-end}
   .bub .tm{font-size:10px;color:var(--faint);margin-top:3px;text-align:right}
-  .conv .cmp{padding:12px 16px;background:#fff;border-top:1px solid var(--line);display:flex;gap:9px}
-  .conv .cmp input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-size:13.5px;font-family:inherit;outline:none}
-  /* detail drawer */
-  .scrim{position:fixed;inset:0;background:rgba(16,27,45,.32);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+  .conv .cmp{padding:12px 16px;background:var(--card);border-top:1px solid var(--line);display:flex;gap:9px}
+  .conv .cmp input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-size:13.5px;font-family:inherit;outline:none;background:var(--field);color:var(--ink)}
+  /* cards grid (campaigns/automations) */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+  .ccard .ch{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .ccard .nm{font-weight:700;font-size:14.5px;color:var(--ink)} .ccard .mt{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .ccard .stats{display:flex;gap:18px;margin:14px 0 10px}
+  .ccard .stat .v{font-size:17px;font-weight:700;color:var(--ink)} .ccard .stat .l{font-size:11px;color:var(--muted)}
+  .auto{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:15px 18px;margin-bottom:12px}
+  .auto .ai{width:42px;height:42px;border-radius:11px;background:var(--soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+  .auto .nm{font-weight:700;font-size:14px;color:var(--ink)}
+  .auto .rule{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .auto .rule b{color:var(--ink2);font-weight:600}
+  .auto .run{font-size:11.5px;color:var(--faint);margin-top:4px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 4px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .chip.on{background:var(--soft);border-color:var(--blue);color:var(--accent-ink)}
+  /* drawer */
+  .scrim{position:fixed;inset:0;background:rgba(8,14,26,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
   .scrim.on{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;right:0;height:100vh;width:380px;max-width:92vw;background:#fff;box-shadow:var(--shadow-lg);transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1);z-index:50;display:flex;flex-direction:column}
+  .drawer{position:fixed;top:0;right:0;height:100vh;width:380px;max-width:92vw;background:var(--card);box-shadow:var(--shadow-lg);transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1);z-index:50;display:flex;flex-direction:column}
   .drawer.on{transform:none}
   .drawer .dh{padding:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}
   .drawer .db{padding:20px;overflow:auto;flex:1}
-  .kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+  .kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13.5px;color:var(--ink)}
   .kv .k{color:var(--muted)} .kv .v{font-weight:600}
   .drawer .df{padding:16px 20px;border-top:1px solid var(--line);display:flex;gap:10px}
   .x{margin-left:auto;cursor:pointer;color:var(--faint);background:none;border:0;font-size:20px;line-height:1}
-  @media(max-width:900px){.shell{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.msgs{grid-template-columns:1fr}.threads{display:none}}
+  @media(max-width:900px){.shell{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.cards{grid-template-columns:1fr}.msgs{grid-template-columns:1fr}.threads{display:none}}
 </style>
 
   <div class="shell">
-    <!-- SIDEBAR -->
     <aside class="side">
       <div class="top"><span id="logomark2"></span> WhatsApp Desk</div>
       <nav id="nav">
@@ -204,6 +227,10 @@
         <button class="nav" data-sec="customers"><i data-ic="users"></i> Customers</button>
         <button class="nav" data-sec="messages"><i data-ic="chat"></i> Messages <span class="badge">3</span></button>
         <button class="nav" data-sec="documents"><i data-ic="doc"></i> Documents</button>
+        <div class="grp">Outreach</div>
+        <button class="nav" data-sec="broadcast"><i data-ic="broadcast"></i> Broadcast</button>
+        <button class="nav" data-sec="campaigns"><i data-ic="megaphone"></i> Campaigns</button>
+        <button class="nav" data-sec="automations"><i data-ic="bolt"></i> Automations</button>
         <div class="grp">Billing</div>
         <button class="nav" data-sec="reminders"><i data-ic="bell"></i> Reminders</button>
         <button class="nav" data-sec="invoices"><i data-ic="receipt"></i> Invoices</button>
@@ -216,12 +243,12 @@
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="main">
       <div class="topbar">
         <h1 id="pageTitle">Overview</h1>
         <div class="spacer"></div>
         <div class="search"><i data-ic="search"></i><input placeholder="Search customers, invoices…" /></div>
+        <button class="iconbtn" data-themeicon onclick="toggleTheme()"></button>
         <button class="iconbtn"><i data-ic="bell"></i><span class="ndot"></span></button>
         <button class="btn primary sm" onclick="openDrawer('new')">＋ New</button>
       </div>
@@ -236,11 +263,11 @@
         <section class="section on" id="s-overview">
           <div class="kpis" id="kpiRow"></div>
           <div class="grid2">
-            <div class="panel">
+            <div class="panel" style="margin:0">
               <div class="hd"><h3>Reminders due this week</h3><a onclick="go('reminders')">View all</a></div>
-              <div class="bd"><table><tbody id="dueTbl"></tbody></table></div>
+              <table><tbody id="dueTbl"></tbody></table>
             </div>
-            <div class="panel">
+            <div class="panel" style="margin:0">
               <div class="hd"><h3>Recent activity</h3></div>
               <div class="feed" id="feed"></div>
             </div>
@@ -249,17 +276,14 @@
 
         <!-- CUSTOMERS -->
         <section class="section" id="s-customers">
-          <div class="panel">
+          <div class="panel" style="margin:0">
             <div class="hd"><h3>Customers</h3></div>
             <div class="row-inp">
               <input id="cname" placeholder="Customer name" />
               <input id="cphone" placeholder="WhatsApp number (9198…)" />
               <button class="btn primary sm" onclick="addContact()">＋ Add customer</button>
             </div>
-            <table>
-              <thead><tr><th>Customer</th><th>Status</th><th>Last contact</th><th>Outstanding</th><th></th></tr></thead>
-              <tbody id="custTbl"></tbody>
-            </table>
+            <table><thead><tr><th>Customer</th><th>Status</th><th>Last contact</th><th>Outstanding</th><th></th></tr></thead><tbody id="custTbl"></tbody></table>
           </div>
         </section>
 
@@ -268,7 +292,7 @@
           <div class="msgs">
             <div class="threads" id="threads"></div>
             <div class="conv">
-              <div class="ch"><span class="ava" id="cvAva" style="background:#1f6fd6">PC</span><div><div style="font-weight:600;font-size:14px" id="cvName">Patel &amp; Co</div><div style="font-size:11.5px;color:var(--muted)">+91 98765 00022 · online</div></div></div>
+              <div class="ch"><span class="ava" style="background:#1f6fd6">PC</span><div><div style="font-weight:600;font-size:14px;color:var(--ink)">Patel &amp; Co</div><div style="font-size:11.5px;color:var(--muted)">+91 98765 00022 · online</div></div></div>
               <div class="body" id="cvBody"></div>
               <div class="cmp"><input placeholder="Type a message…" /><button class="btn primary sm">Send</button></div>
             </div>
@@ -277,58 +301,83 @@
 
         <!-- DOCUMENTS -->
         <section class="section" id="s-documents">
-          <div class="panel">
+          <div class="panel" style="margin:0">
             <div class="hd"><h3>Documents received</h3><a>Export</a></div>
-            <table>
-              <thead><tr><th>From</th><th>Document</th><th>Type</th><th>Received</th><th></th></tr></thead>
-              <tbody id="docTbl"></tbody>
-            </table>
+            <table><thead><tr><th>From</th><th>Document</th><th>Type</th><th>Received</th><th></th></tr></thead><tbody id="docTbl"></tbody></table>
           </div>
+        </section>
+
+        <!-- BROADCAST -->
+        <section class="section" id="s-broadcast">
+          <div class="panel" style="margin:0 0 16px">
+            <div class="hd"><h3>New broadcast</h3><span class="pill info"><span class="dot"></span>Reaches many customers at once</span></div>
+            <div style="padding:14px 16px">
+              <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px">AUDIENCE</div>
+              <div class="chips" style="padding:0 0 12px" id="audChips">
+                <button class="chip on">All customers · 142</button>
+                <button class="chip">Overdue · 18</button>
+                <button class="chip">Active · 86</button>
+                <button class="chip">Pick customers…</button>
+              </div>
+              <div class="row-inp" style="padding:0">
+                <textarea rows="3" placeholder="Write your message…  Hi {name}, a quick update from our office…"></textarea>
+              </div>
+              <div style="display:flex;gap:9px;margin-top:12px"><button class="btn primary sm" onclick="alert&&0">Send broadcast</button><button class="btn light sm">Schedule</button><span style="margin-left:auto;font-size:12px;color:var(--muted);align-self:center">Uses approved WhatsApp templates</span></div>
+            </div>
+          </div>
+          <div class="panel" style="margin:0">
+            <div class="hd"><h3>Recent broadcasts</h3></div>
+            <table><thead><tr><th>Broadcast</th><th>Audience</th><th>Sent</th><th>Delivered</th><th>Read</th><th>Date</th></tr></thead><tbody id="bcTbl"></tbody></table>
+          </div>
+        </section>
+
+        <!-- CAMPAIGNS -->
+        <section class="section" id="s-campaigns">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div style="font-size:13px;color:var(--muted)">Marketing campaigns across your customer base.</div>
+            <button class="btn primary sm" onclick="openDrawer('new')">＋ New campaign</button>
+          </div>
+          <div class="cards" id="campCards"></div>
+        </section>
+
+        <!-- AUTOMATIONS -->
+        <section class="section" id="s-automations">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div style="font-size:13px;color:var(--muted)">Auto-reminders and auto-follow-ups that run on their own.</div>
+            <button class="btn primary sm">＋ New automation</button>
+          </div>
+          <div id="autoList"></div>
         </section>
 
         <!-- REMINDERS -->
         <section class="section" id="s-reminders">
-          <div class="panel">
-            <div class="hd"><h3>Reminders</h3><a>＋ Schedule reminder</a></div>
-            <table>
-              <thead><tr><th>Customer</th><th>Message</th><th>Status</th><th>Sent / due</th></tr></thead>
-              <tbody id="remTbl"></tbody>
-            </table>
-          </div>
+          <div class="panel" style="margin:0"><div class="hd"><h3>Reminders</h3><a>＋ Schedule reminder</a></div>
+          <table><thead><tr><th>Customer</th><th>Message</th><th>Status</th><th>Sent / due</th></tr></thead><tbody id="remTbl"></tbody></table></div>
         </section>
 
         <!-- INVOICES -->
         <section class="section" id="s-invoices">
-          <div class="panel">
-            <div class="hd"><h3>Invoices</h3><a>＋ New invoice</a></div>
-            <table>
-              <thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Status</th><th>Sent</th></tr></thead>
-              <tbody id="invTbl"></tbody>
-            </table>
-          </div>
+          <div class="panel" style="margin:0"><div class="hd"><h3>Invoices</h3><a>＋ New invoice</a></div>
+          <table><thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Status</th><th>Sent</th></tr></thead><tbody id="invTbl"></tbody></table></div>
         </section>
 
         <!-- CLIENTS (ADMIN) -->
         <section class="section" id="s-clients">
           <div class="kpis" id="adminKpis"></div>
-          <div class="panel">
+          <div class="panel" style="margin:0">
             <div class="hd"><h3>Enrolled client businesses</h3></div>
             <div class="row-inp">
               <input id="oname" placeholder="Business name" />
               <input id="opid" placeholder="WhatsApp phone_number_id" />
               <button class="btn primary sm" onclick="addOrg()">＋ Enroll client</button>
             </div>
-            <table>
-              <thead><tr><th>Business</th><th>WhatsApp</th><th>Plan</th><th>Status</th><th>Enrolled</th></tr></thead>
-              <tbody id="orgTbl"></tbody>
-            </table>
+            <table><thead><tr><th>Business</th><th>WhatsApp</th><th>Plan</th><th>Status</th><th>Enrolled</th></tr></thead><tbody id="orgTbl"></tbody></table>
           </div>
         </section>
       </div>
     </div>
   </div>
 
-  <!-- DRAWER -->
   <div class="scrim" id="scrim" onclick="closeDrawer()"></div>
   <aside class="drawer" id="drawer"><div id="drawerInner"></div></aside>
 </div>
@@ -342,176 +391,86 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let DEMO=false, role='client';
 
-/* ---------- demo data ---------- */
+/* theme */
+window.toggleTheme=()=>{const cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('wadesk-theme',cur)}catch(e){}paintThemeIcons(cur);};
+function paintThemeIcons(t){document.querySelectorAll('[data-themeicon]').forEach(e=>e.innerHTML=(t==='dark'?window.I.sun:window.I.moon));}
+
+/* demo data */
 const AV=['#1f6fd6','#15935a','#b26a00','#7c3aed','#0e7490','#be123c'];
 const av=(n,i)=>`<span class="ava" style="background:${AV[i%AV.length]}">${esc(n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span>`;
-const CUST=[
-  {n:'Patel & Co',p:'+91 98765 00022',s:'ok',last:'2h ago',out:'₹0'},
-  {n:'Ramesh Textiles',p:'+91 98765 00011',s:'warn',last:'Yesterday',out:'₹18,400'},
-  {n:'Shah Traders',p:'+91 98765 00033',s:'info',last:'3 days ago',out:'₹7,250'},
-  {n:'Nirman Build Mart',p:'+91 98765 00044',s:'ok',last:'1 week ago',out:'₹0'},
-  {n:'Gokul Dairy',p:'+91 98765 00055',s:'warn',last:'2 weeks ago',out:'₹42,000'},
-];
-const DUE=[
-  {n:'Ramesh Textiles',p:'+91 98765 00011',amt:'₹18,400',when:'Overdue 3d',s:'warn'},
-  {n:'Gokul Dairy',p:'+91 98765 00055',amt:'₹42,000',when:'Due tomorrow',s:'info'},
-  {n:'Shah Traders',p:'+91 98765 00033',amt:'₹7,250',when:'Due in 4d',s:'gray'},
-];
-const FEED=[
-  {t:'b',h:'Invoice #INV-204 sent',s:'to Patel & Co · ₹12,500',tm:'10:12 AM'},
-  {t:'g',h:'Document received',s:'Shah Traders sent GST_return.pdf',tm:'09:48 AM'},
-  {t:'a',h:'Reminder delivered',s:'Ramesh Textiles · payment overdue',tm:'Yesterday'},
-  {t:'g',h:'Payment confirmed',s:'Nirman Build Mart marked paid',tm:'Yesterday'},
-];
-const DOCS=[
-  {from:'Shah Traders',file:'GST_return_Nov.pdf',type:'pdf',when:'31 Dec, 09:48'},
-  {from:'Ramesh Textiles',file:'bank_statement.jpg',type:'image',when:'30 Dec, 17:40'},
-  {from:'Patel & Co',file:'purchase_bill_4471.pdf',type:'pdf',when:'29 Dec, 14:02'},
-];
-const REM=[
-  {n:'Ramesh Textiles',m:'Payment reminder — ₹18,400 pending',s:'warn',st:'Overdue',when:'Sent 2d ago'},
-  {n:'Gokul Dairy',m:'Invoice due tomorrow — ₹42,000',s:'info',st:'Scheduled',when:'Sends tomorrow 10:00'},
-  {n:'Patel & Co',m:'Thanks! Payment received',s:'ok',st:'Delivered',when:'Sent today'},
-];
-const INV=[
-  {id:'INV-204',n:'Patel & Co',amt:'₹12,500',s:'ok',st:'Paid',when:'31 Dec'},
-  {id:'INV-203',n:'Ramesh Textiles',amt:'₹18,400',s:'warn',st:'Overdue',when:'24 Dec'},
-  {id:'INV-202',n:'Shah Traders',amt:'₹7,250',s:'info',st:'Sent',when:'28 Dec'},
-  {id:'INV-201',n:'Nirman Build Mart',amt:'₹9,900',s:'ok',st:'Paid',when:'20 Dec'},
-];
-const ORGS=[
-  {n:'Patel & Associates (CA)',w:'+1 555 190-3358',plan:'Pro',s:'ok',st:'Active',when:'12 Dec 2026'},
-  {n:'Mehta Tax Consultants',w:'Pending connect',plan:'Trial',s:'info',st:'Onboarding',when:'28 Dec 2026'},
-  {n:'Surana & Co',w:'+1 555 882-1120',plan:'Pro',s:'ok',st:'Active',when:'02 Dec 2026'},
-];
-const THREADS=[
-  {n:'Patel & Co',i:0,pv:'Payment done ✅ thank you',tm:'10:14'},
-  {n:'Ramesh Textiles',i:2,pv:'Will clear by Friday',tm:'09:30'},
-  {n:'Shah Traders',i:4,pv:'Sent the GST return',tm:'Yst'},
-];
-const CHAT=[
-  {d:'out',t:'Hello 👋 Your invoice INV-204 for ₹12,500 is ready. Please find it attached.',m:'10:05'},
-  {d:'in',t:'Received, thank you. Paying now.',m:'10:10'},
-  {d:'out',t:'Great! I can see the payment. Receipt attached. 🙏',m:'10:13'},
-  {d:'in',t:'Payment done ✅ thank you',m:'10:14'},
-];
-const pill=(s,txt)=>`<span class="pill ${s}"><span class="dot"></span>${txt}</span>`;
+const CUST=[{n:'Patel & Co',p:'+91 98765 00022',s:'ok',last:'2h ago',out:'₹0'},{n:'Ramesh Textiles',p:'+91 98765 00011',s:'warn',last:'Yesterday',out:'₹18,400'},{n:'Shah Traders',p:'+91 98765 00033',s:'info',last:'3 days ago',out:'₹7,250'},{n:'Nirman Build Mart',p:'+91 98765 00044',s:'ok',last:'1 week ago',out:'₹0'},{n:'Gokul Dairy',p:'+91 98765 00055',s:'warn',last:'2 weeks ago',out:'₹42,000'}];
+const DUE=[{n:'Ramesh Textiles',p:'+91 98765 00011',amt:'₹18,400',when:'Overdue 3d',s:'warn'},{n:'Gokul Dairy',p:'+91 98765 00055',amt:'₹42,000',when:'Due tomorrow',s:'info'},{n:'Shah Traders',p:'+91 98765 00033',amt:'₹7,250',when:'Due in 4d',s:'gray'}];
+const FEED=[{t:'b',h:'Invoice #INV-204 sent',s:'to Patel & Co · ₹12,500',tm:'10:12 AM'},{t:'g',h:'Document received',s:'Shah Traders sent GST_return.pdf',tm:'09:48 AM'},{t:'a',h:'Reminder delivered',s:'Ramesh Textiles · payment overdue',tm:'Yesterday'},{t:'g',h:'Payment confirmed',s:'Nirman Build Mart marked paid',tm:'Yesterday'}];
+const DOCS=[{from:'Shah Traders',file:'GST_return_Nov.pdf',type:'pdf',when:'31 Dec, 09:48'},{from:'Ramesh Textiles',file:'bank_statement.jpg',type:'image',when:'30 Dec, 17:40'},{from:'Patel & Co',file:'purchase_bill_4471.pdf',type:'pdf',when:'29 Dec, 14:02'}];
+const REM=[{n:'Ramesh Textiles',m:'Payment reminder — ₹18,400 pending',s:'warn',st:'Overdue',when:'Sent 2d ago'},{n:'Gokul Dairy',m:'Invoice due tomorrow — ₹42,000',s:'info',st:'Scheduled',when:'Sends tomorrow 10:00'},{n:'Patel & Co',m:'Thanks! Payment received',s:'ok',st:'Delivered',when:'Sent today'}];
+const INV=[{id:'INV-204',n:'Patel & Co',amt:'₹12,500',s:'ok',st:'Paid',when:'31 Dec'},{id:'INV-203',n:'Ramesh Textiles',amt:'₹18,400',s:'warn',st:'Overdue',when:'24 Dec'},{id:'INV-202',n:'Shah Traders',amt:'₹7,250',s:'info',st:'Sent',when:'28 Dec'},{id:'INV-201',n:'Nirman Build Mart',amt:'₹9,900',s:'ok',st:'Paid',when:'20 Dec'}];
+const ORGS=[{n:'Patel & Associates (CA)',w:'+1 555 190-3358',plan:'Pro',s:'ok',st:'Active',when:'12 Dec 2026'},{n:'Mehta Tax Consultants',w:'Pending connect',plan:'Trial',s:'info',st:'Onboarding',when:'28 Dec 2026'},{n:'Surana & Co',w:'+1 555 882-1120',plan:'Pro',s:'ok',st:'Active',when:'02 Dec 2026'}];
+const THREADS=[{n:'Patel & Co',i:0,pv:'Payment done ✅ thank you',tm:'10:14'},{n:'Ramesh Textiles',i:2,pv:'Will clear by Friday',tm:'09:30'},{n:'Shah Traders',i:4,pv:'Sent the GST return',tm:'Yst'}];
+const CHAT=[{d:'out',t:'Hello 👋 Your invoice INV-204 for ₹12,500 is ready. Please find it attached.',m:'10:05'},{d:'in',t:'Received, thank you. Paying now.',m:'10:10'},{d:'out',t:'Great! I can see the payment. Receipt attached. 🙏',m:'10:13'},{d:'in',t:'Payment done ✅ thank you',m:'10:14'}];
+const BCAST=[{nm:'December GST filing reminder',aud:'All customers · 142',sent:142,del:139,read:120,when:'28 Dec'},{nm:'Year-end offer — book early',aud:'Active · 86',sent:86,del:85,read:71,when:'22 Dec'},{nm:'Diwali greetings',aud:'All · 138',sent:138,del:136,read:131,when:'01 Nov'}];
+const CAMP=[{nm:'New GST service launch',aud:'Prospects · 320',st:'Running',s:'info',sent:210,read:160,rep:38,pct:76,when:'Started 29 Dec'},{nm:'Referral drive Q4',aud:'Active clients · 90',st:'Scheduled',s:'gray',sent:0,read:0,rep:0,pct:0,when:'Starts 02 Jan'},{nm:'Tax season early-bird',aud:'All · 142',st:'Completed',s:'ok',sent:142,read:118,rep:27,pct:83,when:'Ended 15 Dec'},{nm:'Audit package upsell',aud:'Pro clients · 54',st:'Draft',s:'warn',sent:0,read:0,rep:0,pct:0,when:'Draft'}];
+const AUTOS=[{ic:'⏰',nm:'Payment due reminder',trig:'3 days before an invoice due date',act:'Send WhatsApp payment reminder',on:true,run:'214 sent this month'},{ic:'🔁',nm:'Overdue follow-up',trig:'2 days after due date, if still unpaid',act:'Send follow-up with payment link',on:true,run:'63 sent this month'},{ic:'📄',nm:'Document request follow-up',trig:'No document received within 3 days',act:'Nudge the customer for documents',on:true,run:'29 sent this month'},{ic:'🙏',nm:'Payment thank-you',trig:'a payment is received',act:'Send an automatic thank-you',on:true,run:'98 sent this month'},{ic:'💬',nm:'No-reply follow-up',trig:'Customer hasn’t replied in 24 hours',act:'Send a gentle follow-up message',on:false,run:'Paused'}];
+const pill=(s,t)=>`<span class="pill ${s}"><span class="dot"></span>${t}</span>`;
 
-/* ---------- renderers ---------- */
-function kpis(){
-  const data=[
-    {ic:I.chat,lab:'Messages sent',num:'1,284',d:'<b>+12%</b> vs last week'},
-    {ic:I.bell,lab:'Reminders delivered',num:'342',d:'98% delivery rate'},
-    {ic:I.doc,lab:'Documents received',num:'57',d:'9 awaiting review'},
-    {ic:I.receipt,lab:'Collected this month',num:'₹3.9L',d:'<b>+₹62k</b> vs Nov'},
-  ];
-  $('kpiRow').innerHTML=data.map(k=>`<div class="kpi"><div class="lab"><span class="ic">${k.ic}</span>${k.lab}</div><div class="num">${k.num}</div><div class="delta">${k.d}</div></div>`).join('');
-}
+function kpis(){const d=[{ic:window.I.chat,lab:'Messages sent',num:'1,284',dl:'<b>+12%</b> vs last week'},{ic:window.I.bell,lab:'Reminders delivered',num:'342',dl:'98% delivery rate'},{ic:window.I.doc,lab:'Documents received',num:'57',dl:'9 awaiting review'},{ic:window.I.receipt,lab:'Collected this month',num:'₹3.9L',dl:'<b>+₹62k</b> vs Nov'}];$('kpiRow').innerHTML=d.map(k=>`<div class="kpi"><div class="lab"><span class="ic">${k.ic}</span>${k.lab}</div><div class="num">${k.num}</div><div class="delta">${k.dl}</div></div>`).join('');}
 function fillClient(){
   $('dueTbl').innerHTML=DUE.map((d,i)=>`<tr onclick="openCust(${CUST.findIndex(c=>c.n===d.n)})"><td><div class="cust">${av(d.n,i)}<div><div class="nm">${esc(d.n)}</div><div class="ph">${esc(d.p)}</div></div></div></td><td style="font-weight:600">${d.amt}</td><td>${pill(d.s,d.when)}</td><td><div class="acts"><button class="mini g" onclick="event.stopPropagation()">Remind</button></div></td></tr>`).join('');
   $('feed').innerHTML=FEED.map(f=>`<div class="fe"><div class="ic ${f.t}">${f.t==='g'?'✓':f.t==='a'?'!':'→'}</div><div><div class="tx"><b>${esc(f.h)}</b></div><div class="tx" style="color:var(--muted)">${esc(f.s)}</div><div class="tm">${esc(f.tm)}</div></div></div>`).join('');
   renderCust();
   $('docTbl').innerHTML=DOCS.map(d=>`<tr><td><div class="cust">${av(d.from,1)}<div class="nm">${esc(d.from)}</div></div></td><td style="font-weight:600">${esc(d.file)}</td><td>${pill(d.type==='pdf'?'info':'gray',d.type.toUpperCase())}</td><td style="color:var(--muted)">${esc(d.when)}</td><td><div class="acts"><button class="mini">Open</button><button class="mini">Save</button></div></td></tr>`).join('');
   $('remTbl').innerHTML=REM.map(r=>`<tr><td><div class="nm" style="font-weight:600">${esc(r.n)}</div></td><td style="color:var(--ink2)">${esc(r.m)}</td><td>${pill(r.s,r.st)}</td><td style="color:var(--muted)">${esc(r.when)}</td></tr>`).join('');
-  $('invTbl').innerHTML=INV.map(v=>`<tr><td style="font-weight:700;color:var(--deep)">${v.id}</td><td>${esc(v.n)}</td><td style="font-weight:600">${v.amt}</td><td>${pill(v.s,v.st)}</td><td style="color:var(--muted)">${v.when}</td></tr>`).join('');
+  $('invTbl').innerHTML=INV.map(v=>`<tr><td style="font-weight:700;color:var(--accent-ink)">${v.id}</td><td>${esc(v.n)}</td><td style="font-weight:600">${v.amt}</td><td>${pill(v.s,v.st)}</td><td style="color:var(--muted)">${v.when}</td></tr>`).join('');
+  $('bcTbl').innerHTML=BCAST.map(b=>`<tr><td style="font-weight:600">${esc(b.nm)}</td><td style="color:var(--muted)">${esc(b.aud)}</td><td>${b.sent}</td><td>${b.del}</td><td style="font-weight:600">${b.read}</td><td style="color:var(--muted)">${b.when}</td></tr>`).join('');
+  $('campCards').innerHTML=CAMP.map(c=>`<div class="ccard"><div class="ch"><div><div class="nm">${esc(c.nm)}</div><div class="mt">${esc(c.aud)} · ${esc(c.when)}</div></div>${pill(c.s,c.st)}</div><div class="stats"><div class="stat"><div class="v">${c.sent}</div><div class="l">Sent</div></div><div class="stat"><div class="v">${c.read}</div><div class="l">Read</div></div><div class="stat"><div class="v">${c.rep}</div><div class="l">Replied</div></div></div><div class="bar"><i style="width:${c.pct}%"></i></div><div style="font-size:11.5px;color:var(--muted);margin-top:6px">${c.pct}% read rate</div></div>`).join('');
+  $('autoList').innerHTML=AUTOS.map((a,i)=>`<div class="auto"><div class="ai">${a.ic}</div><div style="flex:1"><div class="nm">${esc(a.nm)}</div><div class="rule"><b>When</b> ${esc(a.trig)} → <b>then</b> ${esc(a.act)}</div><div class="run">${esc(a.run)}</div></div><button class="sw ${a.on?'on':''}" onclick="toggleAuto(${i})"></button></div>`).join('');
   $('threads').innerHTML=THREADS.map((t,k)=>`<div class="th ${k===0?'sel':''}">${av(t.n,t.i)}<div style="flex:1;min-width:0"><div class="nm">${esc(t.n)}<span>${t.tm}</span></div><div class="pv">${esc(t.pv)}</div></div></div>`).join('');
   $('cvBody').innerHTML=CHAT.map(c=>`<div class="bub ${c.d}">${esc(c.t)}<div class="tm">${c.m} ${c.d==='out'?'✓✓':''}</div></div>`).join('');
 }
-function renderCust(){
-  $('custTbl').innerHTML=CUST.map((c,i)=>`<tr onclick="openCust(${i})"><td><div class="cust">${av(c.n,i)}<div><div class="nm">${esc(c.n)}</div><div class="ph">${esc(c.p)}</div></div></div></td><td>${pill(c.s,c.s==='ok'?'Up to date':c.s==='warn'?'Payment due':'Awaiting doc')}</td><td style="color:var(--muted)">${esc(c.last)}</td><td style="font-weight:600">${c.out}</td><td><div class="acts"><button class="mini g" onclick="event.stopPropagation()">Remind</button><button class="mini" onclick="event.stopPropagation()">Invoice</button></div></td></tr>`).join('');
-}
-function fillAdmin(){
-  const a=[
-    {ic:I.building,lab:'Enrolled clients',num:'14',d:'<b>+3</b> this month'},
-    {ic:I.chat,lab:'Messages across clients',num:'38,920',d:'last 30 days'},
-    {ic:I.receipt,lab:'MRR',num:'₹84,000',d:'<b>+18%</b> MoM'},
-    {ic:I.users,lab:'Active workspaces',num:'12',d:'2 onboarding'},
-  ];
-  $('adminKpis').innerHTML=a.map(k=>`<div class="kpi"><div class="lab"><span class="ic">${k.ic}</span>${k.lab}</div><div class="num">${k.num}</div><div class="delta">${k.d}</div></div>`).join('');
-  renderOrgs();
-}
-function renderOrgs(){
-  $('orgTbl').innerHTML=ORGS.map((o,i)=>`<tr><td><div class="cust">${av(o.n,i)}<div class="nm">${esc(o.n)}</div></div></td><td style="color:var(--muted)">${esc(o.w)}</td><td>${pill(o.plan==='Pro'?'info':'gray',o.plan)}</td><td>${pill(o.s,o.st)}</td><td style="color:var(--muted)">${o.when}</td></tr>`).join('');
-}
+window.toggleAuto=(i)=>{AUTOS[i].on=!AUTOS[i].on;AUTOS[i].run=AUTOS[i].on?'Active':'Paused';fillClient();};
+function renderCust(){$('custTbl').innerHTML=CUST.map((c,i)=>`<tr onclick="openCust(${i})"><td><div class="cust">${av(c.n,i)}<div><div class="nm">${esc(c.n)}</div><div class="ph">${esc(c.p)}</div></div></div></td><td>${pill(c.s,c.s==='ok'?'Up to date':c.s==='warn'?'Payment due':'Awaiting doc')}</td><td style="color:var(--muted)">${esc(c.last)}</td><td style="font-weight:600">${c.out}</td><td><div class="acts"><button class="mini g" onclick="event.stopPropagation()">Remind</button><button class="mini" onclick="event.stopPropagation()">Invoice</button></div></td></tr>`).join('');}
+function fillAdmin(){const a=[{ic:window.I.building,lab:'Enrolled clients',num:'14',dl:'<b>+3</b> this month'},{ic:window.I.chat,lab:'Messages across clients',num:'38,920',dl:'last 30 days'},{ic:window.I.receipt,lab:'MRR',num:'₹84,000',dl:'<b>+18%</b> MoM'},{ic:window.I.users,lab:'Active workspaces',num:'12',dl:'2 onboarding'}];$('adminKpis').innerHTML=a.map(k=>`<div class="kpi"><div class="lab"><span class="ic">${k.ic}</span>${k.lab}</div><div class="num">${k.num}</div><div class="delta">${k.dl}</div></div>`).join('');renderOrgs();}
+function renderOrgs(){$('orgTbl').innerHTML=ORGS.map((o,i)=>`<tr><td><div class="cust">${av(o.n,i)}<div class="nm">${esc(o.n)}</div></div></td><td style="color:var(--muted)">${esc(o.w)}</td><td>${pill(o.plan==='Pro'?'info':'gray',o.plan)}</td><td>${pill(o.s,o.st)}</td><td style="color:var(--muted)">${o.when}</td></tr>`).join('');}
 
-/* ---------- navigation ---------- */
-const TITLES={overview:'Overview',customers:'Customers',messages:'Messages',documents:'Documents',reminders:'Reminders',invoices:'Invoices',clients:'Enrolled clients'};
-window.go=(sec)=>{
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('on'));
-  $('s-'+sec).classList.add('on');
-  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.sec===sec));
-  $('pageTitle').textContent=TITLES[sec]||'Overview';
-};
-document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('.nav');if(b)go(b.dataset.sec)});
+const TITLES={overview:'Overview',customers:'Customers',messages:'Messages',documents:'Documents',broadcast:'Broadcast',campaigns:'Campaigns',automations:'Automations',reminders:'Reminders',invoices:'Invoices',clients:'Enrolled clients'};
+window.go=(sec)=>{document.querySelectorAll('.section').forEach(s=>s.classList.remove('on'));$('s-'+sec).classList.add('on');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.sec===sec));$('pageTitle').textContent=TITLES[sec]||'Overview';};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('.nav');if(b)go(b.dataset.sec)});
+document.getElementById('audChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#audChips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');});
 
 window.addContact=()=>{const n=$('cname').value.trim(),p=$('cphone').value.trim();if(!n||!p)return;CUST.unshift({n,p,s:'info',last:'just now',out:'₹0'});$('cname').value='';$('cphone').value='';renderCust();};
 window.addOrg=()=>{const n=$('oname').value.trim(),p=$('opid').value.trim();if(!n)return;ORGS.unshift({n,w:p||'Pending connect',plan:'Trial',s:'info',st:'Onboarding',when:'today'});$('oname').value='';$('opid').value='';renderOrgs();};
 
-/* ---------- drawer ---------- */
-window.openCust=(i)=>{const c=CUST[i];$('drawerInner').innerHTML=`
-  <div class="dh">${av(c.n,i)}<div><div style="font-weight:700;font-size:15px">${esc(c.n)}</div><div style="font-size:12.5px;color:var(--muted)">${esc(c.p)}</div></div><button class="x" onclick="closeDrawer()">×</button></div>
-  <div class="db">
-    <div class="kv"><span class="k">Status</span><span class="v">${c.s==='ok'?'Up to date':c.s==='warn'?'Payment due':'Awaiting document'}</span></div>
-    <div class="kv"><span class="k">Outstanding</span><span class="v">${c.out}</span></div>
-    <div class="kv"><span class="k">Last contact</span><span class="v">${esc(c.last)}</span></div>
-    <div class="kv"><span class="k">Invoices</span><span class="v">6 · ₹71,400</span></div>
-    <div class="kv"><span class="k">Documents</span><span class="v">4 received</span></div>
-    <p style="font-size:12px;color:var(--muted);margin:16px 0 8px;font-weight:600;text-transform:uppercase;letter-spacing:.4px">Recent</p>
-    <div class="fe"><div class="ic b">→</div><div><div class="tx"><b>Invoice sent</b></div><div class="tm">2 days ago</div></div></div>
-    <div class="fe"><div class="ic g">✓</div><div><div class="tx"><b>Reminder delivered</b></div><div class="tm">2 days ago</div></div></div>
-  </div>
-  <div class="df"><button class="btn primary sm" style="flex:1;justify-content:center" onclick="closeDrawer()">Send reminder</button><button class="btn light sm" style="flex:1;justify-content:center" onclick="closeDrawer()">New invoice</button></div>`;
-  $('drawer').classList.add('on');$('scrim').classList.add('on');
-};
-window.openDrawer=(k)=>{$('drawerInner').innerHTML=`
-  <div class="dh"><div style="font-weight:700;font-size:15px">Quick create</div><button class="x" onclick="closeDrawer()">×</button></div>
-  <div class="db">
-    <p style="font-size:13px;color:var(--muted);margin-top:0">What would you like to do?</p>
-    <button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('customers')">👤 Add a customer</button>
-    <button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('invoices')">🧾 Create an invoice</button>
-    <button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('reminders')">⏰ Schedule a reminder</button>
-    <button class="btn light" style="width:100%;justify-content:flex-start" onclick="closeDrawer();go('messages')">💬 Start a conversation</button>
-  </div>`;
-  $('drawer').classList.add('on');$('scrim').classList.add('on');
-};
+window.openCust=(i)=>{const c=CUST[i];$('drawerInner').innerHTML=`<div class="dh">${av(c.n,i)}<div><div style="font-weight:700;font-size:15px;color:var(--ink)">${esc(c.n)}</div><div style="font-size:12.5px;color:var(--muted)">${esc(c.p)}</div></div><button class="x" onclick="closeDrawer()">×</button></div><div class="db"><div class="kv"><span class="k">Status</span><span class="v">${c.s==='ok'?'Up to date':c.s==='warn'?'Payment due':'Awaiting document'}</span></div><div class="kv"><span class="k">Outstanding</span><span class="v">${c.out}</span></div><div class="kv"><span class="k">Last contact</span><span class="v">${esc(c.last)}</span></div><div class="kv"><span class="k">Invoices</span><span class="v">6 · ₹71,400</span></div><div class="kv"><span class="k">Documents</span><span class="v">4 received</span></div><p style="font-size:12px;color:var(--muted);margin:16px 0 8px;font-weight:600;text-transform:uppercase;letter-spacing:.4px">Recent</p><div class="fe"><div class="ic b">→</div><div><div class="tx"><b>Invoice sent</b></div><div class="tm">2 days ago</div></div></div><div class="fe"><div class="ic g">✓</div><div><div class="tx"><b>Reminder delivered</b></div><div class="tm">2 days ago</div></div></div></div><div class="df"><button class="btn primary sm" style="flex:1;justify-content:center" onclick="closeDrawer()">Send reminder</button><button class="btn light sm" style="flex:1;justify-content:center" onclick="closeDrawer()">New invoice</button></div>`;$('drawer').classList.add('on');$('scrim').classList.add('on');};
+window.openDrawer=()=>{$('drawerInner').innerHTML=`<div class="dh"><div style="font-weight:700;font-size:15px;color:var(--ink)">Quick create</div><button class="x" onclick="closeDrawer()">×</button></div><div class="db"><p style="font-size:13px;color:var(--muted);margin-top:0">What would you like to do?</p><button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('customers')">👤 Add a customer</button><button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('broadcast')">📣 Send a broadcast</button><button class="btn light" style="width:100%;justify-content:flex-start;margin-bottom:10px" onclick="closeDrawer();go('campaigns')">🎯 Start a campaign</button><button class="btn light" style="width:100%;justify-content:flex-start" onclick="closeDrawer();go('automations')">⚡ Add an automation</button></div>`;$('drawer').classList.add('on');$('scrim').classList.add('on');};
 window.closeDrawer=()=>{$('drawer').classList.remove('on');$('scrim').classList.remove('on');};
 
-/* ---------- auth / demo ---------- */
 function msg(t,k=''){const m=$('loginMsg');m.textContent=t;m.style.color=k==='err'?'#c0392b':'#15935a';}
 window.signIn=async()=>{msg('');const{error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)return msg(error.message,'err');location.reload();};
 window.signUp=async()=>{msg('');const{error}=await sb.auth.signUp({email:$('email').value.trim(),password:$('password').value});if(error)return msg(error.message,'err');msg('Request sent. We will confirm your access shortly.');};
 
-window.demo=(mode)=>{
-  DEMO=true;
-  if(mode==='toggle')role=(role==='client'?'admin':'client');else if(mode==='overview')role='client';
-  $('login').classList.add('hidden');$('app').classList.remove('hidden');
-  kpis();fillClient();fillAdmin();
-  const adminOnly=role==='admin';
-  $('adminGrp').style.display='';$('navClients').style.display='';
-  $('toggleRole').textContent=adminOnly?'← Back to client view':'View Sangam admin →';
-  if(adminOnly){$('uname').textContent='Sangam InfoAnalytics';$('urole').textContent='Admin console';$('uava').textContent='SI';go('clients');}
-  else{$('uname').textContent='Patel & Associates';$('urole').textContent='CA · Client workspace';$('uava').textContent='PA';go('overview');}
-};
+window.demo=(mode)=>{DEMO=true;if(mode==='toggle')role=(role==='client'?'admin':'client');else if(mode==='overview')role='client';$('login').classList.add('hidden');$('app').classList.remove('hidden');kpis();fillClient();fillAdmin();const adm=role==='admin';$('toggleRole').textContent=adm?'← Back to client view':'View Sangam admin →';if(adm){$('uname').textContent='Sangam InfoAnalytics';$('urole').textContent='Admin console';$('uava').textContent='SI';go('clients');}else{$('uname').textContent='Patel & Associates';$('urole').textContent='CA · Client workspace';$('uava').textContent='PA';go('overview');}};
 
-/* ---------- logo marks + icons injected ---------- */
 const MARK=`<svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="2" y="7" width="15" height="12" rx="6" stroke="url(#lg)" stroke-width="2.4"/><rect x="9" y="7" width="15" height="12" rx="6" stroke="url(#lg2)" stroke-width="2.4"/><defs><linearGradient id="lg" x1="2" y1="7" x2="17" y2="19"><stop stop-color="#2FD3E6"/><stop offset="1" stop-color="#2B9BF5"/></linearGradient><linearGradient id="lg2" x1="9" y1="7" x2="24" y2="19"><stop stop-color="#2B9BF5"/><stop offset="1" stop-color="#1E5AD6"/></linearGradient></defs></svg>`;
 const MARKW=MARK.replace(/url\(#lg2?\)/g,'#fff');
-function paintIcons(){document.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=(window.I&&window.I[e.dataset.ic])||'';});if($('logomark'))$('logomark').innerHTML=MARKW;if($('logomark2'))$('logomark2').innerHTML=MARK;}
+function paintIcons(){document.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=(window.I&&window.I[e.dataset.ic])||'';});if($('logomark'))$('logomark').innerHTML=MARKW;if($('logomark2'))$('logomark2').innerHTML=MARK;paintThemeIcons(document.documentElement.getAttribute('data-theme')||'light');}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',paintIcons);else paintIcons();
 
 sb.auth.getSession().then(({data:{session}})=>{ if(session) window.demo('overview'); });
 </script>
 <script>
-/* inline icon set (defined before module template literals use it via window) */
 window.I={
   grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6"/><path d="M17.5 13.5A5.5 5.5 0 0 1 21 19"/></svg>',
   chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z"/></svg>',
   doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>',
+  broadcast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6l10 4V5z"/><path d="M14 8a4 4 0 0 1 0 8"/><path d="M4 12H3"/></svg>',
+  megaphone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11v2a2 2 0 0 0 2 2h2l9 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M8 15v3a1.5 1.5 0 0 0 3 0v-2"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 3 4 14h6l-1 7 9-11h-6z"/></svg>',
   bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>',
   receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
   building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M8 11h2M8 15h2M14 7h2M14 11h2M14 15h2"/></svg>',
-  search:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>'
+  search:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>',
+  sun:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>',
+  moon:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 14.5A8 8 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/></svg>'
 };
 </script>
 </body>
